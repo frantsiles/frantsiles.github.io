@@ -66,6 +66,7 @@ export function App() {
       footer={<Pie t={t} />}
     >
       <Hero t={t} />
+      <Ofrezco t={t} />
       <Casos t={t} />
       <Proyectos t={t} />
       <Experiencia t={t} />
@@ -165,7 +166,7 @@ function Hero({ t }: { t: Contenido }) {
         <Stack gap="xl">
           <div className="flex flex-col gap-ui-lg ui-md:flex-row ui-md:items-center ui-md:justify-between">
           <Stack gap="lg" align="start">
-            <Badge tone="success">{t.hero.disponible}</Badge>
+            <Badge tone="neutral">{t.hero.disponible}</Badge>
             <Stack gap="sm">
               <Heading level={1} size="display" id="inicio-titulo">
                 {t.hero.nombre}
@@ -233,9 +234,32 @@ function Hero({ t }: { t: Contenido }) {
   );
 }
 
+function Ofrezco({ t }: { t: Contenido }) {
+  return (
+    <Seccion id="ofrezco" titulo={t.ofrezco.titulo} intro={t.ofrezco.intro} muted>
+      <Grid columns={{ base: 1, sm: 2, lg: 3 }} gap="lg">
+        {t.ofrezco.items.map((o) => (
+          <Card key={o.titulo} variant="raised" className="h-full">
+            <CardHeader title={o.titulo} />
+            <CardBody>
+              <Text variant="body-sm">{o.texto}</Text>
+            </CardBody>
+            <CardFooter>
+              <Link href={`#${o.destino}`}>
+                {o.destinoTexto}
+                <span className="sr-only">: {o.titulo}</span>
+              </Link>
+            </CardFooter>
+          </Card>
+        ))}
+      </Grid>
+    </Seccion>
+  );
+}
+
 function Casos({ t }: { t: Contenido }) {
   return (
-    <Seccion id="casos" titulo={t.casos.titulo} intro={t.casos.intro} muted>
+    <Seccion id="casos" titulo={t.casos.titulo} intro={t.casos.intro}>
       <Grid columns={{ base: 1, lg: 2 }} gap="lg">
         {t.casos.items.map((caso) => (
           <Card key={caso.id} id={caso.id} as="article" variant="raised" className="h-full">
@@ -273,7 +297,7 @@ function Casos({ t }: { t: Contenido }) {
 
 function Proyectos({ t }: { t: Contenido }) {
   return (
-    <Seccion id="proyectos" titulo={t.propios.titulo} intro={t.propios.intro}>
+    <Seccion id="proyectos" titulo={t.propios.titulo} intro={t.propios.intro} muted>
       <Grid columns={{ base: 1, md: 2, lg: 3 }} gap="lg">
         {t.propios.items.map((p) => (
           <Card key={p.titulo} as="article" className="h-full">
@@ -307,7 +331,7 @@ function Proyectos({ t }: { t: Contenido }) {
 
 function Experiencia({ t }: { t: Contenido }) {
   return (
-    <Seccion id="experiencia" titulo={t.experiencia.titulo} intro={t.experiencia.intro} muted>
+    <Seccion id="experiencia" titulo={t.experiencia.titulo} intro={t.experiencia.intro}>
       <Grid columns={{ base: 1, lg: 3 }} gap="xl">
         <div className="@ui-lg:col-span-2">
           <Timeline>
@@ -403,7 +427,7 @@ function Experiencia({ t }: { t: Contenido }) {
 
 function Noticias({ t }: { t: Contenido }) {
   return (
-    <Seccion id="noticias" titulo={t.noticias.titulo} intro={t.noticias.intro}>
+    <Seccion id="noticias" titulo={t.noticias.titulo} intro={t.noticias.intro} muted>
       <Grid columns={{ base: 1, md: 2, lg: 3 }} gap="lg">
         {t.noticias.items.map((n) => (
           <Card key={n.href} as="article" className="h-full">
@@ -448,7 +472,7 @@ function Noticias({ t }: { t: Contenido }) {
 
 function ComoTrabajo({ t }: { t: Contenido }) {
   return (
-    <Seccion id="como-trabajo" titulo={t.comoTrabajo.titulo} muted>
+    <Seccion id="como-trabajo" titulo={t.comoTrabajo.titulo}>
       <Stack gap="2xl">
         <Grid columns={{ base: 1, sm: 2, lg: 4 }} gap="lg">
           {t.comoTrabajo.items.map((p) => (
@@ -480,7 +504,7 @@ function ComoTrabajo({ t }: { t: Contenido }) {
 
 function Contacto({ t }: { t: Contenido }) {
   return (
-    <section id="contacto" aria-labelledby="contacto-titulo" className="py-ui-2xl">
+    <section id="contacto" aria-labelledby="contacto-titulo" className="bg-ui-surface-muted py-ui-2xl">
       <Container width="md">
         <Stack gap="lg" align="center" className="text-center">
           <Heading level={2} size="lg" id="contacto-titulo">

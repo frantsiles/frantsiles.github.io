@@ -79,6 +79,14 @@ export interface Noticia {
   rol: string;
 }
 
+export interface Oferta {
+  titulo: string;
+  texto: string;
+  /** `id` de la sección o el caso que lo demuestra. */
+  destino: string;
+  destinoTexto: string;
+}
+
 export interface Principio {
   titulo: string;
   texto: string;
@@ -114,6 +122,7 @@ export interface Contenido {
     verCasos: string;
   };
   metricas: Metrica[];
+  ofrezco: { titulo: string; intro: string; items: Oferta[] };
   casos: { titulo: string; intro: string; items: Caso[] };
   propios: { titulo: string; intro: string; items: ProyectoPropio[] };
   experiencia: { titulo: string; intro: string; items: Puesto[] };
@@ -151,16 +160,16 @@ const es: Contenido = {
     miParte: 'Mi parte',
     verCaso: 'Ver el caso',
   },
+  // Cinco secciones: con más, el menú no cabe entre 768 y 1000 px
   nav: [
+    { id: 'ofrezco', texto: 'Qué ofrezco' },
     { id: 'casos', texto: 'Casos' },
-    { id: 'proyectos', texto: 'Proyectos' },
     { id: 'experiencia', texto: 'Experiencia' },
-    { id: 'noticias', texto: 'En las noticias' },
-    { id: 'como-trabajo', texto: 'Cómo trabajo' },
+    { id: 'noticias', texto: 'Noticias' },
     { id: 'contacto', texto: 'Contacto' },
   ],
   hero: {
-    disponible: 'Disponible para roles remotos · horario de EE. UU.',
+    disponible: 'Remoto · trabajo con equipos en horario de EE. UU.',
     nombre: 'Francisco Torres Siles',
     rol: 'Tech Lead · Arquitecto .NET y Azure',
     resumen:
@@ -175,6 +184,42 @@ const es: Contenido = {
     { valor: '−90 %', etiqueta: 'incidentes de soporte', detalle: 'en los primeros meses tras migrar a .NET Core + React en Azure', caso: 'rt-virtual' },
     { valor: '0', etiqueta: 'intrusiones desde internet', detalle: 'en pruebas de caja negra y de estrés, incluso con IA buscando huecos', caso: 'seguridad-aks' },
   ],
+  ofrezco: {
+    titulo: 'Lo que ofrezco',
+    intro: 'Cinco frentes en los que ya entregué resultados en producción, cada uno con su prueba.',
+    items: [
+      {
+        titulo: 'Modernizar sistemas .NET críticos',
+        texto: 'Llevo sistemas legados (WCF, WebForms) a .NET moderno, React y Azure por etapas, sin detener la operación.',
+        destino: 'rt-virtual',
+        destinoTexto: 'Ver el caso',
+      },
+      {
+        titulo: 'Seguridad en AKS y DevSecOps',
+        texto: 'Defensa en profundidad para plataformas en Kubernetes: borde con WAF, segmentación con NetworkPolicies, API Management y brechas frente a SOC 2 e ISO 27001.',
+        destino: 'seguridad-aks',
+        destinoTexto: 'Ver el caso',
+      },
+      {
+        titulo: 'IA aplicada a la ingeniería',
+        texto: 'Estándares, skills y agentes que duplican la capacidad del equipo, con CI/CD y revisión por niveles para que la calidad siga a la velocidad.',
+        destino: 'ia',
+        destinoTexto: 'Ver el caso',
+      },
+      {
+        titulo: 'Arquitectura y liderazgo técnico',
+        texto: 'Del levantamiento y el modelo de datos a producción, de la mano de negocio, el PO y el arquitecto general. Diseños técnicos, refinamiento y mentoría.',
+        destino: 'marchamo',
+        destinoTexto: 'Ver el caso',
+      },
+      {
+        titulo: 'Trazabilidad con RFID',
+        texto: 'Inventarios, movimientos y cadena de custodia: de bodegas y elecciones con lectores Zebra a plataformas en la nube.',
+        destino: 'experiencia',
+        destinoTexto: 'Ver la experiencia',
+      },
+    ],
+  },
   casos: {
     titulo: 'Casos destacados',
     intro: 'Problemas reales, lo que hice y lo que cambió. Los clientes son públicos en mi perfil de LinkedIn.',
@@ -459,8 +504,8 @@ const es: Contenido = {
     idiomasCertificado: 'Ver certificado de inglés',
   },
   contacto: {
-    titulo: '¿Modernizas una plataforma .NET crítica o llevas IA a flujos de ingeniería reales?',
-    texto: 'Busco roles senior de ingeniería o de liderazgo técnico, remotos y compatibles con el horario de EE. UU. Hablemos.',
+    titulo: '¿Tu equipo necesita modernizar, asegurar o llevar IA a una plataforma .NET crítica?',
+    texto: 'Converso con gusto sobre arquitectura, liderazgo técnico o un proyecto puntual. Escríbeme.',
     correo: 'Escríbeme',
     linkedin: 'LinkedIn',
     github: 'GitHub',
@@ -493,16 +538,16 @@ const en: Contenido = {
     miParte: 'My part',
     verCaso: 'See the case',
   },
+  // Cinco secciones: con más, el menú no cabe entre 768 y 1000 px
   nav: [
-    { id: 'casos', texto: 'Case studies' },
-    { id: 'proyectos', texto: 'Projects' },
+    { id: 'ofrezco', texto: 'Expertise' },
+    { id: 'casos', texto: 'Cases' },
     { id: 'experiencia', texto: 'Experience' },
-    { id: 'noticias', texto: 'In the news' },
-    { id: 'como-trabajo', texto: 'How I work' },
+    { id: 'noticias', texto: 'News' },
     { id: 'contacto', texto: 'Contact' },
   ],
   hero: {
-    disponible: 'Open to remote roles · US time zones',
+    disponible: 'Remote · working with US time-zone teams',
     nombre: 'Francisco Torres Siles',
     rol: 'Tech Lead · .NET & Azure Architect',
     resumen:
@@ -517,6 +562,42 @@ const en: Contenido = {
     { valor: '−90%', etiqueta: 'support incidents', detalle: 'in the first months after moving to .NET Core + React on Azure', caso: 'rt-virtual' },
     { valor: '0', etiqueta: 'break-ins from the internet', detalle: 'across black-box and stress testing, even with AI probing for gaps', caso: 'seguridad-aks' },
   ],
+  ofrezco: {
+    titulo: 'What I offer',
+    intro: 'Five areas where I have already delivered results in production, each with its proof.',
+    items: [
+      {
+        titulo: 'Modernizing critical .NET systems',
+        texto: 'I move legacy systems (WCF, WebForms) to modern .NET, React and Azure in stages, without stopping operations.',
+        destino: 'rt-virtual',
+        destinoTexto: 'See the case',
+      },
+      {
+        titulo: 'AKS security and DevSecOps',
+        texto: 'Defense in depth for Kubernetes platforms: WAF at the edge, NetworkPolicy segmentation, API Management and gap analysis against SOC 2 and ISO 27001.',
+        destino: 'seguridad-aks',
+        destinoTexto: 'See the case',
+      },
+      {
+        titulo: 'AI applied to engineering',
+        texto: "Standards, skills and agents that double a team's capacity, with CI/CD and tiered review so quality keeps up with speed.",
+        destino: 'ia',
+        destinoTexto: 'See the case',
+      },
+      {
+        titulo: 'Architecture and technical leadership',
+        texto: 'From requirements and data modeling to production, hand in hand with the business, the PO and the chief architect. Technical designs, refinement and mentoring.',
+        destino: 'marchamo',
+        destinoTexto: 'See the case',
+      },
+      {
+        titulo: 'RFID traceability',
+        texto: 'Inventory, stock movements and chain of custody: from warehouses and elections with Zebra readers to cloud platforms.',
+        destino: 'experiencia',
+        destinoTexto: 'See the experience',
+      },
+    ],
+  },
   casos: {
     titulo: 'Case studies',
     intro: 'Real problems, what I did and what changed. Clients are listed publicly on my LinkedIn profile.',
@@ -799,8 +880,8 @@ const en: Contenido = {
     idiomasCertificado: 'View English certificate',
   },
   contacto: {
-    titulo: 'Modernizing a critical .NET platform or bringing AI into real engineering workflows?',
-    texto: "I'm open to senior engineering and tech lead roles, remote and US-timezone friendly. Let's talk.",
+    titulo: 'Does your team need to modernize, secure or bring AI into a critical .NET platform?',
+    texto: 'Happy to talk architecture, technical leadership or a specific project. Drop me a line.',
     correo: 'Email me',
     linkedin: 'LinkedIn',
     github: 'GitHub',

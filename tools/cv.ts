@@ -61,6 +61,8 @@ function html(t: Contenido, idioma: Idioma): string {
     })
     .join('\n');
 
+  const ofrezco = t.ofrezco.items.map((o) => `<li><strong>${e(o.titulo)}:</strong> ${e(o.texto)}</li>`).join('\n');
+
   const logros = t.casos.items
     .map((c) => `<li><strong>${e(c.titulo)}</strong> <span class="suave">(${e(c.cliente)})</span>. ${e(c.resultado)}</li>`)
     .join('\n');
@@ -85,14 +87,14 @@ function html(t: Contenido, idioma: Idioma): string {
 <meta charset="utf-8">
 <title>${e(t.hero.nombre)} · CV</title>
 <style>
-  @page { size: Letter; margin: 14mm 15mm; }
+  @page { size: Letter; margin: 12mm 15mm; }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 9.6pt/1.42 "Inter", "Helvetica Neue", Arial, sans-serif; color: #1f2937; }
+  body { margin: 0; font: 9.5pt/1.38 "Inter", "Helvetica Neue", Arial, sans-serif; color: #1f2937; }
   a { color: #0e7490; text-decoration: none; }
   h1 { font-size: 20pt; line-height: 1.1; margin: 0; color: #111827; letter-spacing: -0.01em; }
   .rol-titular { font-size: 11.5pt; color: #0e7490; font-weight: 600; margin: 2pt 0 4pt; }
   .contacto { font-size: 9pt; color: #4b5563; }
-  h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.06em; color: #0e7490; margin: 11pt 0 4pt; padding-bottom: 2pt; border-bottom: 0.75pt solid #d1d5db; break-after: avoid; }
+  h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.06em; color: #0e7490; margin: 9pt 0 3pt; padding-bottom: 2pt; border-bottom: 0.75pt solid #d1d5db; break-after: avoid; }
   h3, h4 { margin: 0; font-size: 10pt; }
   h4 { font-weight: 600; }
   p { margin: 1pt 0 0; }
@@ -117,6 +119,9 @@ function html(t: Contenido, idioma: Idioma): string {
 
 <h2>${e(l.perfil)}</h2>
 <p>${e(t.hero.resumen)}</p>
+
+<h2>${e(t.ofrezco.titulo)}</h2>
+<ul>${ofrezco}</ul>
 
 <h2>${e(l.logros)}</h2>
 <ul>${logros}</ul>
