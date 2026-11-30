@@ -29,6 +29,14 @@ npm run build      # tipa y compila en dist/
 chromium --headless=new --hide-scrollbars --window-size=1200,630 --screenshot=public/og.png "file://$PWD/tools/og.html"
 ```
 
+## CV en PDF
+
+`public/cv/Francisco-Torres-Siles-CV-ES.pdf` y `-EN.pdf` salen de `src/contenido.ts` con [`tools/cv.ts`](tools/cv.ts) (Node 24, sin dependencias; el teléfono no se incluye). Si cambias el contenido, regenéralos y haz commit:
+
+```bash
+npm run cv   # usa CHROME=/ruta/a/chrome si no encuentra chrome-headless-shell
+```
+
 ## Publicación
 
 Cada push a `main` compila y publica en GitHub Pages

@@ -189,6 +189,7 @@ function Hero({ t }: { t: Contenido }) {
                 {t.hero.verCasos}
                 <IconArrowDown aria-hidden="true" />
               </a>
+              <EnlaceCv t={t} />
             </Inline>
           </Stack>
           <img
@@ -482,6 +483,7 @@ function Contacto({ t }: { t: Contenido }) {
               <IconExternalLink aria-hidden="true" />
               <span className="sr-only">{t.ui.nuevaPestana}</span>
             </a>
+            <EnlaceCv t={t} />
           </Inline>
           <Text variant="body-sm" tone="muted">
             {enlaces.correoTexto}
@@ -489,6 +491,17 @@ function Contacto({ t }: { t: Contenido }) {
         </Stack>
       </Container>
     </section>
+  );
+}
+
+/** El PDF lo genera `npm run cv` desde este mismo contenido (tools/cv.ts). */
+function EnlaceCv({ t }: { t: Contenido }) {
+  const { idioma } = usePreferencias();
+  const archivo = `Francisco-Torres-Siles-CV-${idioma.toUpperCase()}.pdf`;
+  return (
+    <a href={`/cv/${archivo}`} download={archivo} className={botonEnlace('outline')}>
+      {t.contacto.cv}
+    </a>
   );
 }
 

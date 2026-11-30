@@ -1,6 +1,7 @@
 /**
  * Todo el texto de la página, en español e inglés. Las cifras salen del CV:
- * si cambia una, cámbiala en los dos idiomas.
+ * si cambia una, cámbiala en los dos idiomas. Después corre `npm run cv` para
+ * que el CV en PDF (public/cv) diga lo mismo.
  */
 
 export type Idioma = 'es' | 'en';
@@ -125,7 +126,7 @@ export interface Contenido {
     idiomas: string;
     idiomasCertificado: string;
   };
-  contacto: { titulo: string; texto: string; correo: string; linkedin: string; github: string };
+  contacto: { titulo: string; texto: string; correo: string; linkedin: string; github: string; cv: string };
   pie: { sitio: string; hecho: string; kit: string; codigo: string; legal: string };
 }
 
@@ -455,6 +456,7 @@ const es: Contenido = {
     correo: 'Escríbeme',
     linkedin: 'LinkedIn',
     github: 'GitHub',
+    cv: 'Descargar CV (PDF)',
   },
   pie: {
     sitio: 'Este sitio',
@@ -789,6 +791,7 @@ const en: Contenido = {
     correo: 'Email me',
     linkedin: 'LinkedIn',
     github: 'GitHub',
+    cv: 'Download CV (PDF)',
   },
   pie: {
     sitio: 'This site',
