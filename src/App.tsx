@@ -161,6 +161,7 @@ function Hero({ t }: { t: Contenido }) {
     <section id="inicio" aria-labelledby="inicio-titulo" className="py-ui-2xl">
       <Container width="xl">
         <Stack gap="xl">
+          <div className="flex flex-col gap-ui-lg ui-md:flex-row ui-md:items-center ui-md:justify-between">
           <Stack gap="lg" align="start">
             <Badge tone="success">{t.hero.disponible}</Badge>
             <Stack gap="sm">
@@ -188,6 +189,15 @@ function Hero({ t }: { t: Contenido }) {
               </a>
             </Inline>
           </Stack>
+          <img
+            src="/foto.webp"
+            alt={t.hero.fotoAlt}
+            width={480}
+            height={480}
+            fetchPriority="high"
+            className="order-first size-28 shrink-0 rounded-full border border-ui-border-subtle object-cover shadow-ui-raised ui-md:order-none ui-md:size-56"
+          />
+          </div>
           <Grid columns={{ base: 1, sm: 2, lg: 4 }} gap="md">
             {t.metricas.map((m) => (
               <Stat key={m.etiqueta} label={m.etiqueta} value={m.valor} description={m.detalle} />
