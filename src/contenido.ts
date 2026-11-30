@@ -173,7 +173,7 @@ const es: Contenido = {
     { valor: '15+', etiqueta: 'años', detalle: 'en sistemas críticos de seguros, banca y sector público' },
     { valor: '15 min → 30 s', etiqueta: 'carga mensual de planillas', detalle: 'al reemplazar el pipeline WCF de RT Virtual (INS)', caso: 'rt-virtual' },
     { valor: '−90 %', etiqueta: 'incidentes de soporte', detalle: 'en los primeros meses tras migrar a .NET Core + React en Azure', caso: 'rt-virtual' },
-    { valor: '0 de 46', etiqueta: 'accesos logrados desde internet', detalle: 'intentos en una prueba de caja negra contra el AKS de producción', caso: 'seguridad-aks' },
+    { valor: '0', etiqueta: 'intrusiones desde internet', detalle: 'en pruebas de caja negra y de estrés, incluso con IA buscando huecos', caso: 'seguridad-aks' },
   ],
   casos: {
     titulo: 'Casos destacados',
@@ -223,8 +223,10 @@ const es: Contenido = {
           'Segmenté el clúster con 30 NetworkPolicies (entrada y salida) sin cortes de servicio, con ventanas de cambio y planes de rollback.',
           'Corregí hallazgos de seguridad web (HSTS, CSP con nonce, Permissions-Policy, frame-ancestors) y escribí un informe de brechas frente a SOC 2 e ISO/IEC 27001.',
           'Diseñé el paso a Azure API Management con un BFF .NET transparente: ningún consumidor tuvo que cambiar.',
+          'Diseñé una política de acceso temporal para pruebas: el equipo o la IP de quien probaba quedaba habilitado solo por una ventana de tiempo definida y con reglas propias. Así se pudieron hacer pruebas de estrés reales sin abrir la plataforma.',
         ],
-        resultado: 'Prueba de caja negra en producción: 46 intentos de acceso desde internet, 0 exitosos.',
+        resultado:
+          'Ningún intento de acceso desde internet logró entrar: ni en pruebas de caja negra, ni en pruebas de estrés, ni con modelos de IA buscando huecos.',
         tecnologias: ['AKS', 'Azure Front Door', 'WAF', 'NGINX', 'NetworkPolicies', 'API Management', 'DevSecOps'],
       },
       {
@@ -513,7 +515,7 @@ const en: Contenido = {
     { valor: '15+', etiqueta: 'years', detalle: 'on mission-critical insurance, banking and public-sector systems' },
     { valor: '15 min → 30 s', etiqueta: 'monthly payroll upload', detalle: 'after replacing the RT Virtual (INS) WCF pipeline', caso: 'rt-virtual' },
     { valor: '−90%', etiqueta: 'support incidents', detalle: 'in the first months after moving to .NET Core + React on Azure', caso: 'rt-virtual' },
-    { valor: '0 of 46', etiqueta: 'break-ins from the internet', detalle: 'attempts in a black-box test against the production AKS', caso: 'seguridad-aks' },
+    { valor: '0', etiqueta: 'break-ins from the internet', detalle: 'across black-box and stress testing, even with AI probing for gaps', caso: 'seguridad-aks' },
   ],
   casos: {
     titulo: 'Case studies',
@@ -563,8 +565,10 @@ const en: Contenido = {
           'Segmented the cluster with 30 NetworkPolicies (ingress and egress) with zero service disruption, using change windows and rollback plans.',
           'Remediated web security findings (HSTS, nonce-based CSP, Permissions-Policy, frame-ancestors) and wrote a gap report against SOC 2 and ISO/IEC 27001.',
           'Designed the move to Azure API Management with a transparent .NET BFF: no consumer had to change.',
+          'Designed a temporary test-access policy: the team or IP running the tests was allowed in only for a defined time window and under its own rules, so real stress tests could run without opening up the platform.',
         ],
-        resultado: 'Black-box test in production: 46 access attempts from the internet, 0 successful.',
+        resultado:
+          'No access attempt from the internet got in: not in black-box testing, not under stress testing, not even with AI models probing for gaps.',
         tecnologias: ['AKS', 'Azure Front Door', 'WAF', 'NGINX', 'NetworkPolicies', 'API Management', 'DevSecOps'],
       },
       {
