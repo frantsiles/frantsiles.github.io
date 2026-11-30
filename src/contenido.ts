@@ -97,7 +97,6 @@ export interface Contenido {
     rol: string;
     resumen: string;
     ubicacion: string;
-    fotoAlt: string;
     contactar: string;
     verCasos: string;
   };
@@ -152,7 +151,6 @@ const es: Contenido = {
     resumen:
       'Soy el ingeniero al que llaman cuando producción se cae a las 3 a. m., y en quien confían para que no vuelva a pasar. Llevo más de 15 años construyendo y modernizando sistemas .NET críticos para seguros, banca y sector público en Costa Rica: sistemas de los que dependen millones de personas y miles de empresas cada mes. Lo que mejor hago es llevar sistemas legados que nadie se atreve a tocar a arquitecturas cloud-native en Azure, sin detener el negocio.',
     ubicacion: 'Cartago, Costa Rica',
-    fotoAlt: 'Foto de Francisco Torres Siles',
     contactar: 'Hablemos',
     verCasos: 'Ver casos',
   },
@@ -465,7 +463,6 @@ const en: Contenido = {
     resumen:
       "I'm the engineer teams call when production breaks at 3 AM, and the one they trust to keep it from breaking again. For 15+ years I've built and modernized mission-critical .NET systems for insurance, banking and public-sector organizations in Costa Rica: systems millions of people and thousands of businesses depend on every month. What I do best is move legacy stacks everyone is afraid to touch to cloud-native architectures on Azure, without stopping the business.",
     ubicacion: 'Cartago, Costa Rica',
-    fotoAlt: 'Photo of Francisco Torres Siles',
     contactar: "Let's talk",
     verCasos: 'See case studies',
   },

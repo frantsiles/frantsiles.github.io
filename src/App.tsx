@@ -79,7 +79,9 @@ export function App() {
 function Marca() {
   return (
     <a href="#inicio" className={`${focusRing} rounded-ui-sm font-ui-semibold text-ui-fg no-underline`}>
-      Francisco <span className="text-ui-primary">Torres Siles</span>
+      Francisco{' '}
+      {/* En teléfonos el apellido baja a otra línea: a 320 px el encabezado no cabe en una (WCAG 1.4.10) */}
+      <span className="block text-ui-primary ui-sm:inline">Torres Siles</span>
     </a>
   );
 }
@@ -191,7 +193,7 @@ function Hero({ t }: { t: Contenido }) {
           </Stack>
           <img
             src="/foto.webp"
-            alt={t.hero.fotoAlt}
+            alt="" /* Decorativa: el h1 de al lado ya dice el nombre */
             width={480}
             height={480}
             fetchPriority="high"
