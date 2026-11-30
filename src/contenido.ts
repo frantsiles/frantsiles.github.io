@@ -25,6 +25,8 @@ export interface Metrica {
   valor: string;
   etiqueta: string;
   detalle: string;
+  /** `id` del caso que la explica: la tarjeta enlaza a él. */
+  caso?: string;
 }
 
 export interface Caso {
@@ -99,6 +101,7 @@ export interface Contenido {
     loQueHice: string;
     resultado: string;
     miParte: string;
+    verCaso: string;
   };
   nav: { id: string; texto: string }[];
   hero: {
@@ -146,6 +149,7 @@ const es: Contenido = {
     loQueHice: 'Lo que hice',
     resultado: 'Resultado',
     miParte: 'Mi parte',
+    verCaso: 'Ver el caso',
   },
   nav: [
     { id: 'casos', texto: 'Casos' },
@@ -167,9 +171,9 @@ const es: Contenido = {
   },
   metricas: [
     { valor: '15+', etiqueta: 'años', detalle: 'en sistemas críticos de seguros, banca y sector público' },
-    { valor: '15 min → 30 s', etiqueta: 'carga mensual de planillas', detalle: 'al reemplazar el pipeline WCF de RT Virtual (INS)' },
-    { valor: '−90 %', etiqueta: 'incidentes de soporte', detalle: 'en los primeros meses tras migrar a .NET Core + React en Azure' },
-    { valor: '46 / 0', etiqueta: 'intentos de acceso / exitosos', detalle: 'prueba de caja negra contra el AKS de producción' },
+    { valor: '15 min → 30 s', etiqueta: 'carga mensual de planillas', detalle: 'al reemplazar el pipeline WCF de RT Virtual (INS)', caso: 'rt-virtual' },
+    { valor: '−90 %', etiqueta: 'incidentes de soporte', detalle: 'en los primeros meses tras migrar a .NET Core + React en Azure', caso: 'rt-virtual' },
+    { valor: '0 de 46', etiqueta: 'accesos logrados desde internet', detalle: 'intentos en una prueba de caja negra contra el AKS de producción', caso: 'seguridad-aks' },
   ],
   casos: {
     titulo: 'Casos destacados',
@@ -485,6 +489,7 @@ const en: Contenido = {
     loQueHice: 'What I did',
     resultado: 'Outcome',
     miParte: 'My part',
+    verCaso: 'See the case',
   },
   nav: [
     { id: 'casos', texto: 'Case studies' },
@@ -506,9 +511,9 @@ const en: Contenido = {
   },
   metricas: [
     { valor: '15+', etiqueta: 'years', detalle: 'on mission-critical insurance, banking and public-sector systems' },
-    { valor: '15 min → 30 s', etiqueta: 'monthly payroll upload', detalle: 'after replacing the RT Virtual (INS) WCF pipeline' },
-    { valor: '−90%', etiqueta: 'support incidents', detalle: 'in the first months after moving to .NET Core + React on Azure' },
-    { valor: '46 / 0', etiqueta: 'access attempts / successful', detalle: 'black-box test against the production AKS' },
+    { valor: '15 min → 30 s', etiqueta: 'monthly payroll upload', detalle: 'after replacing the RT Virtual (INS) WCF pipeline', caso: 'rt-virtual' },
+    { valor: '−90%', etiqueta: 'support incidents', detalle: 'in the first months after moving to .NET Core + React on Azure', caso: 'rt-virtual' },
+    { valor: '0 of 46', etiqueta: 'break-ins from the internet', detalle: 'attempts in a black-box test against the production AKS', caso: 'seguridad-aks' },
   ],
   casos: {
     titulo: 'Case studies',

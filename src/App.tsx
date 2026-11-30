@@ -202,9 +202,30 @@ function Hero({ t }: { t: Contenido }) {
           />
           </div>
           <Grid columns={{ base: 1, sm: 2, lg: 4 }} gap="md">
-            {t.metricas.map((m) => (
-              <Stat key={m.etiqueta} label={m.etiqueta} value={m.valor} description={m.detalle} />
-            ))}
+            {t.metricas.map((m) => {
+              const caso = t.casos.items.find((c) => c.id === m.caso);
+              return (
+                <Stat
+                  key={m.etiqueta}
+                  label={m.etiqueta}
+                  value={m.valor}
+                  description={
+                    <>
+                      {m.detalle}
+                      {caso && (
+                        <>
+                          {' · '}
+                          <Link href={`#${caso.id}`}>
+                            {t.ui.verCaso}
+                            <span className="sr-only">: {caso.titulo}</span>
+                          </Link>
+                        </>
+                      )}
+                    </>
+                  }
+                />
+              );
+            })}
           </Grid>
         </Stack>
       </Container>
@@ -217,7 +238,7 @@ function Casos({ t }: { t: Contenido }) {
     <Seccion id="casos" titulo={t.casos.titulo} intro={t.casos.intro} muted>
       <Grid columns={{ base: 1, lg: 2 }} gap="lg">
         {t.casos.items.map((caso) => (
-          <Card key={caso.id} as="article" variant="raised" className="h-full">
+          <Card key={caso.id} id={caso.id} as="article" variant="raised" className="h-full">
             <CardHeader title={caso.titulo} description={caso.cliente} />
             <CardBody>
               <Stack gap="md">
