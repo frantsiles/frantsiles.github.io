@@ -8,7 +8,7 @@ Está hecha solo con mi UI kit accesible [`@frantsiles/components`](https://www.
 igual que la [demo del kit](https://github.com/frantsiles/react-ui-kit-demo): sirve de
 portafolio y de prueba real del kit. Lo que el kit no tenía está en [FALTANTES.md](FALTANTES.md).
 
-- Español e inglés (`?lang=en` abre directo en inglés), tema claro y oscuro.
+- Español e inglés (`/` en español y `/en/` en inglés, cada una con su `hreflang`), tema claro y oscuro.
 - Todo el texto vive en [`src/contenido.ts`](src/contenido.ts), en los dos idiomas.
 
 ## Desarrollo

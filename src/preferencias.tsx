@@ -28,13 +28,27 @@ function guardar(clave: string, valor: string) {
   }
 }
 
+/** Cada idioma tiene su URL: / en español y /en/ en inglés. */
+export const rutas: Record<Idioma, string> = { es: '/', en: '/en/' };
+
+function idiomaDeLaRuta(): Idioma {
+  return /^\/en(\/|$)/.test(window.location.pathname) ? 'en' : 'es';
+}
+
 function idiomaInicial(): Idioma {
-  // ?lang=en permite compartir el enlace directo a la versión en inglés
+  // Enlaces viejos con ?lang=en: se pasan a la ruta nueva sin recargar
   const param = new URLSearchParams(window.location.search).get('lang');
-  if (param === 'es' || param === 'en') return param;
-  const guardado = leer('portafolio:idioma');
-  if (guardado === 'es' || guardado === 'en') return guardado;
-  return navigator.language.toLowerCase().startsWith('es') ? 'es' : 'en';
+  if (param === 'es' || param === 'en') {
+    window.history.replaceState(null, '', rutas[param] + window.location.hash);
+    return param;
+  }
+  // Quien ya eligió inglés antes vuelve a /en/. Sin preferencia guardada (como un
+  // buscador) la URL manda, para que / siempre sea la página en español.
+  if (idiomaDeLaRuta() === 'es' && leer('portafolio:idioma') === 'en') {
+    window.history.replaceState(null, '', rutas.en + window.location.hash);
+    return 'en';
+  }
+  return idiomaDeLaRuta();
 }
 
 function temaInicial(): Tema {
@@ -56,7 +70,15 @@ export function PreferenciasProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = idioma;
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', new URL(rutas[idioma], window.location.origin).href);
   }, [idioma]);
+
+  useEffect(() => {
+    // Atrás y adelante del navegador cambian de idioma
+    const alNavegar = () => setIdioma(idiomaDeLaRuta());
+    window.addEventListener('popstate', alNavegar);
+    return () => window.removeEventListener('popstate', alNavegar);
+  }, []);
 
   return (
     <PreferenciasContext
@@ -70,6 +92,9 @@ export function PreferenciasProvider({ children }: { children: ReactNode }) {
         setIdioma: (nuevo) => {
           setIdioma(nuevo);
           guardar('portafolio:idioma', nuevo);
+          if (window.location.pathname !== rutas[nuevo]) {
+            window.history.pushState(null, '', rutas[nuevo] + window.location.hash);
+          }
         },
       }}
     >
