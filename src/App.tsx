@@ -27,13 +27,21 @@ import {
 } from '@frantsiles/components';
 import { focusRing } from '@frantsiles/core';
 import { IconArrowDown, IconExternalLink, IconMail, IconMoon, IconSun } from '@frantsiles/icons';
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { contenido, enlaces, type Contenido, type Idioma } from './contenido';
 import { usePreferencias } from './preferencias';
 
 export function App() {
   const { idioma } = usePreferencias();
   const t = contenido[idioma];
+  const activa = useSeccionActiva(t.nav.map((item) => item.id));
+
+  // Un enlace directo (#contacto) llega antes de que React pinte la sección:
+  // el navegador no encuentra el destino, así que se baja aquí al montar.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+  }, []);
 
   useEffect(() => {
     document.title = t.meta.titulo;
@@ -48,7 +56,7 @@ export function App() {
           brand={<Marca />}
           navigationLabel={t.ui.navegacion}
           navigation={t.nav.map((item) => (
-            <NavBarLink key={item.id} href={`#${item.id}`}>
+            <NavBarLink key={item.id} href={`#${item.id}`} current={activa === item.id}>
               {item.texto}
             </NavBarLink>
           ))}
@@ -61,6 +69,7 @@ export function App() {
       <Casos t={t} />
       <Proyectos t={t} />
       <Experiencia t={t} />
+      <Noticias t={t} />
       <ComoTrabajo t={t} />
       <Contacto t={t} />
     </AppShell>
@@ -323,9 +332,54 @@ function Experiencia({ t }: { t: Contenido }) {
   );
 }
 
+function Noticias({ t }: { t: Contenido }) {
+  return (
+    <Seccion id="noticias" titulo={t.noticias.titulo} intro={t.noticias.intro}>
+      <Grid columns={{ base: 1, md: 2, lg: 3 }} gap="lg">
+        {t.noticias.items.map((n) => (
+          <Card key={n.href} as="article" className="h-full">
+            <CardHeader
+              title={n.titular}
+              description={
+                <>
+                  {n.medio} · <time dateTime={n.iso}>{n.fecha}</time>
+                </>
+              }
+            />
+            <CardBody>
+              <Stack gap="md">
+                <Inline gap="xs">
+                  <Tag size="sm" tone="primary">
+                    {n.proyecto}
+                  </Tag>
+                </Inline>
+                <Text>{n.dato}</Text>
+                <Stack gap="xs">
+                  <Heading level={4} size="sm">
+                    {t.ui.miParte}
+                  </Heading>
+                  <Text variant="body-sm" tone="muted">
+                    {n.rol}
+                  </Text>
+                </Stack>
+              </Stack>
+            </CardBody>
+            <CardFooter align="start">
+              <Link href={n.href} external newTabLabel={t.ui.nuevaPestana}>
+                {t.noticias.leer}
+                <span className="sr-only">: {n.titular}</span>
+              </Link>
+            </CardFooter>
+          </Card>
+        ))}
+      </Grid>
+    </Seccion>
+  );
+}
+
 function ComoTrabajo({ t }: { t: Contenido }) {
   return (
-    <Seccion id="como-trabajo" titulo={t.comoTrabajo.titulo}>
+    <Seccion id="como-trabajo" titulo={t.comoTrabajo.titulo} muted>
       <Stack gap="2xl">
         <Grid columns={{ base: 1, sm: 2, lg: 4 }} gap="lg">
           {t.comoTrabajo.items.map((p) => (
@@ -357,7 +411,7 @@ function ComoTrabajo({ t }: { t: Contenido }) {
 
 function Contacto({ t }: { t: Contenido }) {
   return (
-    <section id="contacto" aria-labelledby="contacto-titulo" className="bg-ui-surface-muted py-ui-2xl">
+    <section id="contacto" aria-labelledby="contacto-titulo" className="py-ui-2xl">
       <Container width="md">
         <Stack gap="lg" align="center" className="text-center">
           <Heading level={2} size="lg" id="contacto-titulo">
@@ -405,7 +459,7 @@ function Pie({ t }: { t: Contenido }) {
         </Text>
       }
     >
-      <FooterSection title="@frantsiles">
+      <FooterSection title={t.pie.sitio}>
         <FooterLink href={enlaces.kitDocs} external>
           {t.pie.kit}
         </FooterLink>
@@ -438,4 +492,31 @@ function botonEnlace(variant: 'solid' | 'outline') {
   return variant === 'solid'
     ? `${base} border-transparent bg-ui-primary text-ui-surface hover:bg-ui-primary-hover`
     : `${base} border-ui-primary text-ui-primary hover:bg-ui-primary-soft`;
+}
+
+/**
+ * Sección visible para marcar el enlace del menú. El kit todavía no lo trae
+ * (ver FALTANTES.md). Cuenta como activa la que cruza la franja superior.
+ */
+function useSeccionActiva(ids: string[]): string | null {
+  const [activa, setActiva] = useState<string | null>(null);
+  const clave = ids.join(',');
+  useEffect(() => {
+    const secciones = clave
+      .split(',')
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    const observer = new IntersectionObserver(
+      (entradas) => {
+        const visible = entradas.find((e) => e.isIntersecting);
+        if (visible) setActiva(visible.target.id);
+        else if (window.scrollY < 200) setActiva(null);
+      },
+      // Franja entre el 20 % y el 40 % de la altura de la ventana
+      { rootMargin: '-20% 0px -60% 0px' },
+    );
+    secciones.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [clave]);
+  return activa;
 }

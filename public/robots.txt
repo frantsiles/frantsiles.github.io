@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://frantsiles.github.io/sitemap.xml

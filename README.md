@@ -21,6 +21,14 @@ npm run dev        # http://localhost:5173
 npm run build      # tipa y compila en dist/
 ```
 
+## Vista previa al compartir
+
+`public/og.png` sale de [`tools/og.html`](tools/og.html). Para regenerarla con Chromium:
+
+```bash
+chromium --headless=new --hide-scrollbars --window-size=1200,630 --screenshot=public/og.png "file://$PWD/tools/og.html"
+```
+
 ## Publicación
 
 Cada push a `main` compila y publica en GitHub Pages

@@ -53,6 +53,20 @@ export interface Puesto {
   actual?: boolean;
 }
 
+export interface Noticia {
+  proyecto: string;
+  titular: string;
+  medio: string;
+  fecha: string;
+  /** Fecha ISO para `<time>`. */
+  iso: string;
+  href: string;
+  /** Qué dice la nota, en una línea, con la cifra principal. */
+  dato: string;
+  /** Mi relación con el proyecto, sin atribuirme lo que dice la nota. */
+  rol: string;
+}
+
 export interface Principio {
   titulo: string;
   texto: string;
@@ -74,6 +88,7 @@ export interface Contenido {
     nuevaPestana: string;
     loQueHice: string;
     resultado: string;
+    miParte: string;
   };
   nav: { id: string; texto: string }[];
   hero: {
@@ -89,6 +104,7 @@ export interface Contenido {
   casos: { titulo: string; intro: string; items: Caso[] };
   propios: { titulo: string; intro: string; items: ProyectoPropio[] };
   experiencia: { titulo: string; intro: string; items: Puesto[] };
+  noticias: { titulo: string; intro: string; leer: string; items: Noticia[] };
   comoTrabajo: { titulo: string; items: Principio[] };
   stack: { titulo: string; grupos: GrupoStack[] };
   formacion: {
@@ -100,7 +116,7 @@ export interface Contenido {
     idiomas: string;
   };
   contacto: { titulo: string; texto: string; correo: string; linkedin: string; github: string };
-  pie: { hecho: string; kit: string; codigo: string; legal: string };
+  pie: { sitio: string; hecho: string; kit: string; codigo: string; legal: string };
 }
 
 const es: Contenido = {
@@ -118,11 +134,13 @@ const es: Contenido = {
     nuevaPestana: '(se abre en otra pestaña)',
     loQueHice: 'Lo que hice',
     resultado: 'Resultado',
+    miParte: 'Mi parte',
   },
   nav: [
     { id: 'casos', texto: 'Casos' },
     { id: 'proyectos', texto: 'Proyectos' },
     { id: 'experiencia', texto: 'Experiencia' },
+    { id: 'noticias', texto: 'En las noticias' },
     { id: 'como-trabajo', texto: 'Cómo trabajo' },
     { id: 'contacto', texto: 'Contacto' },
   ],
@@ -309,6 +327,44 @@ const es: Contenido = {
       },
     ],
   },
+  noticias: {
+    titulo: 'En las noticias',
+    intro:
+      'Plataformas en las que trabajé, ya en manos de millones de personas. Las notas hablan del producto, no de mí: aquí cuento qué parte me tocó.',
+    leer: 'Leer la nota',
+    items: [
+      {
+        proyecto: 'Marchamo Digital',
+        titular: 'Marchamo Digital es una realidad: 1.977.557 consultas y 6.265 pagos en las primeras horas del cobro',
+        medio: 'CulturaCR',
+        fecha: '2 nov. 2026',
+        iso: '2026-11-02',
+        href: 'https://culturacr.net/marchamo-digital-es-una-realidad-primeros-pagos/',
+        dato: 'Arrancó el cobro del marchamo 2027 para 2 090 602 vehículos; los que tienen parabrisas estrenan la etiqueta RFID.',
+        rol: 'Tech lead, arquitecto y desarrollador de la plataforma: microservicio de estados del tag RFID y app Android con lectores Zebra.',
+      },
+      {
+        proyecto: 'Marchamo Digital',
+        titular: 'Costa Rica inicia el cobro del marchamo 2027 con nueva etiqueta digital',
+        medio: 'Infobae',
+        fecha: '2 nov. 2026',
+        iso: '2026-11-02',
+        href: 'https://www.infobae.com/costa-rica/2026/11/03/costa-rica-inicia-el-cobro-del-marchamo-2027-con-nueva-etiqueta-digital-y-aumentos-en-el-seguro-obligatorio/',
+        dato: 'La etiqueta RFID dura hasta diez años y el comprobante en papel pasa a ser digital.',
+        rol: 'Diseñé la máquina de estados del tag, la idempotencia y la correlación de eventos que sostienen ese ciclo de vida.',
+      },
+      {
+        proyecto: 'RT Virtual',
+        titular: 'Plataforma digital del INS facilita la gestión de accidentes laborales',
+        medio: 'La República',
+        fecha: '12 feb. 2026',
+        iso: '2026-02-12',
+        href: 'https://www.larepublica.net/noticia/plataforma-digital-del-ins-facilita-la-gestion-de-accidentes-laborales',
+        dato: 'En 2025, el 79 % de los avisos de accidente laboral (110 364) entraron por RT Virtual, que ya se integra con el software de las empresas.',
+        rol: 'Reemplacé su pipeline de carga de planillas y lideré su migración a .NET Core + React en Azure.',
+      },
+    ],
+  },
   comoTrabajo: {
     titulo: 'Cómo trabajo',
     items: [
@@ -367,6 +423,7 @@ const es: Contenido = {
     github: 'GitHub',
   },
   pie: {
+    sitio: 'Este sitio',
     hecho: 'Hecha con mi UI kit accesible @frantsiles.',
     kit: 'Ver el kit',
     codigo: 'Código de esta página',
@@ -389,11 +446,13 @@ const en: Contenido = {
     nuevaPestana: '(opens in a new tab)',
     loQueHice: 'What I did',
     resultado: 'Outcome',
+    miParte: 'My part',
   },
   nav: [
     { id: 'casos', texto: 'Case studies' },
     { id: 'proyectos', texto: 'Projects' },
     { id: 'experiencia', texto: 'Experience' },
+    { id: 'noticias', texto: 'In the news' },
     { id: 'como-trabajo', texto: 'How I work' },
     { id: 'contacto', texto: 'Contact' },
   ],
@@ -580,6 +639,44 @@ const en: Contenido = {
       },
     ],
   },
+  noticias: {
+    titulo: 'In the news',
+    intro:
+      "Platforms I worked on, now in the hands of millions of people. The stories are about the product, not about me: here is the part I owned.",
+    leer: 'Read the story',
+    items: [
+      {
+        proyecto: 'Marchamo Digital',
+        titular: 'Marchamo Digital is live: 1,977,557 lookups and 6,265 payments in the first hours (in Spanish)',
+        medio: 'CulturaCR',
+        fecha: 'Nov 2, 2026',
+        iso: '2026-11-02',
+        href: 'https://culturacr.net/marchamo-digital-es-una-realidad-primeros-pagos/',
+        dato: "Collection of Costa Rica's 2027 vehicle permit started for 2,090,602 vehicles; those with a windshield now carry the RFID tag.",
+        rol: 'Tech lead, architect and developer on the platform: the RFID tag states microservice and the Android app with Zebra readers.',
+      },
+      {
+        proyecto: 'Marchamo Digital',
+        titular: 'Costa Rica starts collecting the 2027 marchamo with a new digital tag (in Spanish)',
+        medio: 'Infobae',
+        fecha: 'Nov 2, 2026',
+        iso: '2026-11-02',
+        href: 'https://www.infobae.com/costa-rica/2026/11/03/costa-rica-inicia-el-cobro-del-marchamo-2027-con-nueva-etiqueta-digital-y-aumentos-en-el-seguro-obligatorio/',
+        dato: 'The RFID tag lasts up to ten years and the paper receipt becomes digital.',
+        rol: 'I designed the tag state machine, idempotency and event correlation behind that lifecycle.',
+      },
+      {
+        proyecto: 'RT Virtual',
+        titular: "INS's digital platform eases workplace accident management (in Spanish)",
+        medio: 'La República',
+        fecha: 'Feb 12, 2026',
+        iso: '2026-02-12',
+        href: 'https://www.larepublica.net/noticia/plataforma-digital-del-ins-facilita-la-gestion-de-accidentes-laborales',
+        dato: "In 2025, 79% of workplace accident reports (110,364) came in through RT Virtual, which now integrates with employers' software.",
+        rol: 'I replaced its payroll-upload pipeline and led its migration to .NET Core + React on Azure.',
+      },
+    ],
+  },
   comoTrabajo: {
     titulo: 'How I work',
     items: [
@@ -636,6 +733,7 @@ const en: Contenido = {
     github: 'GitHub',
   },
   pie: {
+    sitio: 'This site',
     hecho: 'Built with my accessible UI kit @frantsiles.',
     kit: 'See the kit',
     codigo: 'Source of this page',
