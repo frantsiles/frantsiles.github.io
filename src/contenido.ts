@@ -352,7 +352,7 @@ const es: Contenido = {
             periodo: 'ago. 2012 – may. 2015',
             desde: '2012-08',
             resumen:
-              'Soluciones RFID y de inventario móvil para Heinz, Dos Pinos, Chiquita, TSE y otros, en terminales Zebra y Motorola. Aquí aprendí que el buen software empieza por entender el negocio.',
+              'Trazabilidad con RFID e inventario móvil para Chiquita Brands, Heinz, Dos Pinos y el Tribunal Supremo de Elecciones, en terminales Zebra y Motorola. En elecciones municipales y presidenciales trabajé en el control de tulas, documentos y accesos con RFID, bandas y fajas de seguridad. Ahí aprendí a fondo inventarios, movimientos y procesos logísticos: la base de la Cadena de Custodia Digital que hoy lidero en Marchamo Digital.',
           },
         ],
       },
@@ -694,7 +694,7 @@ const en: Contenido = {
             periodo: 'Aug 2012 – May 2015',
             desde: '2012-08',
             resumen:
-              'RFID and mobile inventory solutions for Heinz, Dos Pinos, Chiquita, TSE and others, on Zebra and Motorola handhelds. Where I learned that great software starts with understanding the business.',
+              "RFID traceability and mobile inventory for Chiquita Brands, Heinz, Dos Pinos and Costa Rica's Supreme Electoral Tribunal, on Zebra and Motorola handhelds. In municipal and presidential elections I worked on tracking sealed election-material bags, documents and access with RFID, security bands and seals. That's where I mastered inventory, stock movements and logistics processes: the foundation of the Digital Chain of Custody I now lead on Marchamo Digital.",
           },
         ],
       },
