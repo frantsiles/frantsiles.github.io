@@ -1,0 +1,646 @@
+/**
+ * Todo el texto de la página, en español e inglés. Las cifras salen del CV:
+ * si cambia una, cámbiala en los dos idiomas.
+ */
+
+export type Idioma = 'es' | 'en';
+
+export const enlaces = {
+  correo: 'mailto:frantsiles@gmail.com',
+  correoTexto: 'frantsiles@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/franciscotorressiles/',
+  github: 'https://github.com/frantsiles',
+  kitDocs: 'https://frantsiles.github.io/react-ui-kit/',
+  kitRepo: 'https://github.com/frantsiles/react-ui-kit',
+  kitNpm: 'https://www.npmjs.com/package/@frantsiles/components',
+  demo: 'https://frantsiles.github.io/react-ui-kit-demo/',
+  demoRepo: 'https://github.com/frantsiles/react-ui-kit-demo',
+  agente: 'https://github.com/frantsiles/open-agent-ia',
+  repoPortafolio: 'https://github.com/frantsiles/frantsiles.github.io',
+} as const;
+
+export interface Metrica {
+  valor: string;
+  etiqueta: string;
+  detalle: string;
+}
+
+export interface Caso {
+  id: string;
+  titulo: string;
+  cliente: string;
+  contexto: string;
+  hice: string[];
+  resultado: string;
+  tecnologias: string[];
+}
+
+export interface ProyectoPropio {
+  titulo: string;
+  descripcion: string;
+  puntos: string[];
+  enlaces: { texto: string; href: string }[];
+  tecnologias: string[];
+}
+
+export interface Puesto {
+  cargo: string;
+  empresa: string;
+  periodo: string;
+  /** Año de inicio para `<time>`. */
+  desde: string;
+  resumen: string;
+  actual?: boolean;
+}
+
+export interface Principio {
+  titulo: string;
+  texto: string;
+}
+
+export interface GrupoStack {
+  titulo: string;
+  items: string[];
+}
+
+export interface Contenido {
+  meta: { titulo: string; descripcion: string };
+  ui: {
+    saltar: string;
+    navegacion: string;
+    idioma: string;
+    temaOscuro: string;
+    temaClaro: string;
+    nuevaPestana: string;
+    loQueHice: string;
+    resultado: string;
+  };
+  nav: { id: string; texto: string }[];
+  hero: {
+    disponible: string;
+    nombre: string;
+    rol: string;
+    resumen: string;
+    ubicacion: string;
+    contactar: string;
+    verCasos: string;
+  };
+  metricas: Metrica[];
+  casos: { titulo: string; intro: string; items: Caso[] };
+  propios: { titulo: string; intro: string; items: ProyectoPropio[] };
+  experiencia: { titulo: string; intro: string; items: Puesto[] };
+  comoTrabajo: { titulo: string; items: Principio[] };
+  stack: { titulo: string; grupos: GrupoStack[] };
+  formacion: {
+    titulo: string;
+    estudios: { titulo: string; lugar: string; periodo: string }[];
+    certificacionesTitulo: string;
+    certificaciones: string[];
+    idiomasTitulo: string;
+    idiomas: string;
+  };
+  contacto: { titulo: string; texto: string; correo: string; linkedin: string; github: string };
+  pie: { hecho: string; kit: string; codigo: string; legal: string };
+}
+
+const es: Contenido = {
+  meta: {
+    titulo: 'Francisco Torres Siles · Tech Lead .NET y Azure',
+    descripcion:
+      'Tech Lead y arquitecto .NET / Azure con más de 15 años modernizando sistemas críticos de seguros, banca y sector público.',
+  },
+  ui: {
+    saltar: 'Saltar al contenido',
+    navegacion: 'Secciones',
+    idioma: 'Idioma',
+    temaOscuro: 'Usar tema oscuro',
+    temaClaro: 'Usar tema claro',
+    nuevaPestana: '(se abre en otra pestaña)',
+    loQueHice: 'Lo que hice',
+    resultado: 'Resultado',
+  },
+  nav: [
+    { id: 'casos', texto: 'Casos' },
+    { id: 'proyectos', texto: 'Proyectos' },
+    { id: 'experiencia', texto: 'Experiencia' },
+    { id: 'como-trabajo', texto: 'Cómo trabajo' },
+    { id: 'contacto', texto: 'Contacto' },
+  ],
+  hero: {
+    disponible: 'Disponible para roles remotos · horario de EE. UU.',
+    nombre: 'Francisco Torres Siles',
+    rol: 'Tech Lead · Arquitecto .NET y Azure',
+    resumen:
+      'Soy el ingeniero al que llaman cuando producción se cae a las 3 a. m., y en quien confían para que no vuelva a pasar. Llevo más de 15 años construyendo y modernizando sistemas .NET críticos para seguros, banca y sector público en Costa Rica: sistemas de los que dependen millones de personas y miles de empresas cada mes. Lo que mejor hago es llevar sistemas legados que nadie se atreve a tocar a arquitecturas cloud-native en Azure, sin detener el negocio.',
+    ubicacion: 'Cartago, Costa Rica',
+    contactar: 'Hablemos',
+    verCasos: 'Ver casos',
+  },
+  metricas: [
+    { valor: '15+', etiqueta: 'años', detalle: 'en sistemas críticos de seguros, banca y sector público' },
+    { valor: '15 min → 30 s', etiqueta: 'carga mensual de planillas', detalle: 'al reemplazar el pipeline WCF de RT Virtual (INS)' },
+    { valor: '−90 %', etiqueta: 'incidentes de soporte', detalle: 'en los primeros meses tras migrar a .NET Core + React en Azure' },
+    { valor: '46 / 0', etiqueta: 'intentos de acceso / exitosos', detalle: 'prueba de caja negra contra el AKS de producción' },
+  ],
+  casos: {
+    titulo: 'Casos destacados',
+    intro: 'Problemas reales, lo que hice y lo que cambió. Los clientes son públicos en mi perfil de LinkedIn.',
+    items: [
+      {
+        id: 'rt-virtual',
+        titulo: 'De 15 minutos a 30 segundos',
+        cliente: 'RT Virtual · Instituto Nacional de Seguros (INS)',
+        contexto:
+          'El sistema que todo patrono en Costa Rica usa cada mes para reportar planillas y accidentes laborales, uno de los mayores canales de ingreso del INS. La carga mensual tardaba unos 15 minutos sobre un pipeline WCF.',
+        hice: [
+          'Reemplacé el pipeline WCF por una API .NET Core con idempotencia, reintentos y observabilidad completa.',
+          'Lideré el re-platform: Azure App Services, BFF, DDD, React, GitHub Actions y Application Insights.',
+        ],
+        resultado:
+          'La carga bajó a ~30 segundos y los incidentes de soporte cayeron ~90 %. Ese resultado arrancó el programa de modernización WCF/WebForms → .NET Core + React + Azure de todo el INS.',
+        tecnologias: ['.NET Core', 'React', 'Azure App Services', 'DDD', 'GitHub Actions', 'Application Insights'],
+      },
+      {
+        id: 'marchamo',
+        titulo: 'Marchamo Digital: una plataforma 24x7 con RFID',
+        cliente: 'Instituto Nacional de Seguros (INS)',
+        contexto:
+          'Modernización del marchamo, el permiso anual de circulación de Costa Rica: una plataforma cloud-native que gestiona el ciclo de vida completo de los tags RFID de los vehículos, con trazabilidad, auditoría inmutable y operación 24x7.',
+        hice: [
+          'Tech lead, arquitecto y desarrollador: refinamiento, criterios de aceptación y alineación con el PO y negocio del cliente.',
+          'Co-diseñé áreas núcleo (AKS + Dapr, API Management, Cosmos DB, Redis, Entra ID) y escribí más de 50 diseños técnicos: motor de reglas, idempotencia, máquina de estados del tag y migración SQL → Cosmos DB.',
+          'Desarrollador principal del microservicio de estados transaccionales (.NET, Clean Architecture, CQRS, Polly, Redis).',
+          'Construí desde cero la app Android empresarial (Kotlin, Jetpack Compose, Hilt, MVI, MSAL) que lee tags UHF con lectores Zebra RFD8500.',
+          'Pruebas de carga con JMeter que encontraron el primer cuello de botella, monitor de salud de la plataforma, runbooks y postmortems sin culpables.',
+        ],
+        resultado:
+          'Mi base de microservicio de referencia es hoy el estándar para los servicios nuevos del programa, y asesoré a otros equipos del INS en Azure y CI/CD.',
+        tecnologias: ['AKS', 'Dapr', 'Cosmos DB', 'API Management', 'Kotlin', 'Jetpack Compose', 'Zebra RFID'],
+      },
+      {
+        id: 'seguridad-aks',
+        titulo: 'Defensa en profundidad para un AKS en producción',
+        cliente: 'Plataforma digital de cotización y emisión de una aseguradora',
+        contexto:
+          'Una plataforma de seguros en AKS con exposición pública de más: LoadBalancers públicos, Swagger y rutas internas alcanzables desde internet.',
+        hice: [
+          'Diseñé y desplegué 6 capas: Azure Front Door + WAF en bloqueo, App Gateway for Containers atado al borde, allow-list y rate limiting en NGINX, servicios solo internos y NetworkPolicies por servicio.',
+          'Segmenté el clúster con 30 NetworkPolicies (entrada y salida) sin cortes de servicio, con ventanas de cambio y planes de rollback.',
+          'Corregí hallazgos de seguridad web (HSTS, CSP con nonce, Permissions-Policy, frame-ancestors) y escribí un informe de brechas frente a SOC 2 e ISO/IEC 27001.',
+          'Diseñé el paso a Azure API Management con un BFF .NET transparente: ningún consumidor tuvo que cambiar.',
+        ],
+        resultado: 'Prueba de caja negra en producción: 46 intentos de acceso desde internet, 0 exitosos.',
+        tecnologias: ['AKS', 'Azure Front Door', 'WAF', 'NGINX', 'NetworkPolicies', 'API Management', 'DevSecOps'],
+      },
+      {
+        id: 'ia',
+        titulo: 'IA como herramienta de ingeniería, no como demo',
+        cliente: 'Equipos de desarrollo en programas del INS y de una aseguradora',
+        contexto:
+          'Equipos grandes donde cada historia de usuario, diseño y revisión dependía de quién la hiciera. Faltaba un estándar que la IA pudiera seguir.',
+        hice: [
+          'Diseñé un ecosistema de GitHub Copilot con 18 skills y 9 agentes especializados que codifican los estándares del equipo, desde la plantilla de la historia hasta la revisión del PR.',
+          'Construí una base de conocimiento que convierte los ítems del backlog en contexto estructurado para agentes y genera entregables técnicos, con trazabilidad historia → diseño → código.',
+          'Hice de las pruebas automatizadas una puerta obligatoria de PR en 12 repos de microservicios (piloto: más de 4 500 pruebas en verde).',
+        ],
+        resultado: 'La usan a diario desarrolladores, el PO y el Scrum Master.',
+        tecnologias: ['GitHub Copilot', 'MCP', 'Semantic Kernel', 'Azure Pipelines'],
+      },
+    ],
+  },
+  propios: {
+    titulo: 'Proyectos propios',
+    intro: 'Código abierto que puedes revisar ahora mismo. Esta misma página está hecha con mi UI kit.',
+    items: [
+      {
+        titulo: 'UI kit accesible @frantsiles',
+        descripcion:
+          'Sistema de diseño en React 19 con accesibilidad WCAG 2.2 AA, tres temas (claro, oscuro y alto contraste) y textos en español e inglés.',
+        puntos: [
+          'Monorepo Nx + pnpm con tres paquetes publicados en npm: tokens, íconos y componentes.',
+          'Decisiones documentadas en ADRs y capas con dependencias en una sola dirección, verificadas por lint.',
+          'Cada historia de Storybook corre como test con axe en los tres temas, más regresión visual en el CI.',
+        ],
+        enlaces: [
+          { texto: 'Documentación', href: enlaces.kitDocs },
+          { texto: 'Código', href: enlaces.kitRepo },
+          { texto: 'npm', href: enlaces.kitNpm },
+        ],
+        tecnologias: ['React 19', 'TypeScript', 'Tailwind CSS 4', 'React Aria', 'Storybook', 'Vitest', 'Nx'],
+      },
+      {
+        titulo: 'Demo del UI kit',
+        descripcion:
+          'Pantallas de una app real (registro, checkout por pasos, panel de datos, ficha de cliente) armadas solo con los paquetes publicados.',
+        puntos: [
+          'Prueba el kit como lo usaría cualquier equipo y detecta los componentes que faltan.',
+          'Lleva una lista viva de faltantes que alimenta la hoja de ruta del kit.',
+        ],
+        enlaces: [
+          { texto: 'Ver en vivo', href: enlaces.demo },
+          { texto: 'Código', href: enlaces.demoRepo },
+        ],
+        tecnologias: ['React', 'Vite', 'GitHub Pages'],
+      },
+      {
+        titulo: 'open-agent-ia',
+        descripcion:
+          'Agente de IA con interfaz web y varios proveedores de LLM (Ollama, LM Studio, OpenAI, Groq, Anthropic), pensado para trabajar en local.',
+        puntos: [
+          'Modos Chat, Agente (ciclo ReAct con herramientas) y Plan (planificar, aprobar y ejecutar).',
+          'RAG semántico del espacio de trabajo con ChromaDB y base de conocimiento persistente.',
+        ],
+        enlaces: [{ texto: 'Código', href: enlaces.agente }],
+        tecnologias: ['Python', 'FastAPI', 'ChromaDB', 'WebSocket', 'SQLite'],
+      },
+    ],
+  },
+  experiencia: {
+    titulo: 'Experiencia',
+    intro: 'De los pisos de bodega con escáneres RFID a liderar plataformas nacionales en Azure.',
+    items: [
+      {
+        cargo: 'Senior .NET / Azure Engineer · Seguridad cloud y DevSecOps',
+        empresa: 'Novacomp',
+        periodo: 'oct. 2026 – hoy',
+        desde: '2026-10',
+        resumen:
+          'Plataforma digital de cotización y emisión para una aseguradora: del desarrollo de funcionalidades a la infraestructura y seguridad del AKS.',
+        actual: true,
+      },
+      {
+        cargo: 'Tech Lead, arquitecto de software y desarrollador senior',
+        empresa: 'Novacomp · Marchamo Digital (INS)',
+        periodo: 'abr. 2025 – hoy',
+        desde: '2025-04',
+        resumen:
+          'Liderazgo técnico, arquitectura y desarrollo de la plataforma cloud-native del marchamo, incluida la app Android con RFID.',
+        actual: true,
+      },
+      {
+        cargo: 'Ingeniero de software senior / líder técnico',
+        empresa: 'Novacomp',
+        periodo: 'nov. 2016 – abr. 2025',
+        desde: '2016-11',
+        resumen:
+          'Líder técnico de hecho en sistemas críticos para INS, BCR, JPS, TEC y SINIRUBE. Inicié Grupo-INS/ui-kit, el sistema de diseño React oficial del INS (más de 525 descargas).',
+      },
+      {
+        cargo: 'Analista de sistemas',
+        empresa: 'Lidersoft',
+        periodo: 'jun. 2015 – nov. 2016',
+        desde: '2015-06',
+        resumen: 'Desarrollador líder de un ERP a la medida para el Benemérito Cuerpo de Bomberos de Costa Rica (ASP.NET MVC, WCF, SQL Server).',
+      },
+      {
+        cargo: 'Desarrollador de software',
+        empresa: 'Grupo Diverscan',
+        periodo: 'ago. 2012 – may. 2015',
+        desde: '2012-08',
+        resumen:
+          'Soluciones RFID y de inventario móvil para Heinz, Dos Pinos, Chiquita, TSE y otros, en terminales Zebra y Motorola. Aquí aprendí que el buen software empieza por entender el negocio.',
+      },
+      {
+        cargo: 'Desarrollador de software',
+        empresa: 'Indico',
+        periodo: 'may. 2011 – jun. 2012',
+        desde: '2011-05',
+        resumen: 'Sistemas de negocio en Delphi integrados con QuickBooks para pymes de varias industrias.',
+      },
+    ],
+  },
+  comoTrabajo: {
+    titulo: 'Cómo trabajo',
+    items: [
+      {
+        titulo: 'Primero el negocio',
+        texto:
+          'Empecé en bodegas con escáneres RFID y todavía hablo con los usuarios finales antes de escribir código.',
+      },
+      {
+        titulo: 'Lidero en la ambigüedad',
+        texto:
+          'Refinamiento, decisiones técnicas y alineación con todos los interesados, desde la gerencia hasta el piso de operaciones.',
+      },
+      {
+        titulo: 'Hago crecer a las personas',
+        texto: 'Varios ingenieros a los que acompañé hoy lideran sus propios módulos.',
+      },
+      {
+        titulo: 'IA en flujos reales',
+        texto: 'MCP, Semantic Kernel y agentes de Copilot como herramientas de trabajo diario, con estándares y trazabilidad.',
+      },
+    ],
+  },
+  stack: {
+    titulo: 'Stack',
+    grupos: [
+      { titulo: 'Backend', items: ['.NET / C#', 'ASP.NET Core', 'Clean Architecture', 'DDD', 'CQRS', 'Microservicios', 'SQL Server'] },
+      { titulo: 'Azure y nube', items: ['AKS', 'Dapr', 'API Management', 'Front Door + WAF', 'Functions', 'Service Bus', 'Event Hub', 'Cosmos DB', 'Entra ID'] },
+      { titulo: 'Frontend y móvil', items: ['React', 'TypeScript', 'Sistemas de diseño', 'Accesibilidad', 'Kotlin', 'Jetpack Compose'] },
+      { titulo: 'DevSecOps e IA', items: ['GitHub Actions', 'Azure Pipelines', 'NetworkPolicies', 'SOC 2 / ISO 27001', 'MCP', 'Semantic Kernel', 'GitHub Copilot'] },
+    ],
+  },
+  formacion: {
+    titulo: 'Formación',
+    estudios: [
+      { titulo: 'Licenciatura en Ingeniería de Sistemas', lugar: 'Universidad Fidélitas', periodo: '2014 – 2018' },
+      { titulo: 'Bachillerato en Ingeniería de Software y Sistemas', lugar: 'Universidad Americana', periodo: '2009 – 2012' },
+      { titulo: 'Maestría en Psicología Industrial y Organizacional (cursos completos)', lugar: 'Universidad Latina', periodo: '2014 – 2016' },
+    ],
+    certificacionesTitulo: 'Certificaciones',
+    certificaciones: [
+      'Microsoft Certified Professional (MCPS)',
+      'Practical GitHub Actions',
+      'Communicating with Executives',
+      'Unit Testing in ASP.NET Core 6 Blazor',
+      'Building a PWA with ASP.NET Core 6 Blazor',
+    ],
+    idiomasTitulo: 'Idiomas',
+    idiomas: 'Español nativo · Inglés profesional completo',
+  },
+  contacto: {
+    titulo: '¿Modernizas una plataforma .NET crítica o llevas IA a flujos de ingeniería reales?',
+    texto: 'Busco roles senior de ingeniería o de liderazgo técnico, remotos y compatibles con el horario de EE. UU. Hablemos.',
+    correo: 'Escríbeme',
+    linkedin: 'LinkedIn',
+    github: 'GitHub',
+  },
+  pie: {
+    hecho: 'Hecha con mi UI kit accesible @frantsiles.',
+    kit: 'Ver el kit',
+    codigo: 'Código de esta página',
+    legal: '© 2026 Francisco Torres Siles',
+  },
+};
+
+const en: Contenido = {
+  meta: {
+    titulo: 'Francisco Torres Siles · .NET & Azure Tech Lead',
+    descripcion:
+      'Tech Lead and .NET / Azure architect with 15+ years modernizing mission-critical systems for insurance, banking and the public sector.',
+  },
+  ui: {
+    saltar: 'Skip to content',
+    navegacion: 'Sections',
+    idioma: 'Language',
+    temaOscuro: 'Use dark theme',
+    temaClaro: 'Use light theme',
+    nuevaPestana: '(opens in a new tab)',
+    loQueHice: 'What I did',
+    resultado: 'Outcome',
+  },
+  nav: [
+    { id: 'casos', texto: 'Case studies' },
+    { id: 'proyectos', texto: 'Projects' },
+    { id: 'experiencia', texto: 'Experience' },
+    { id: 'como-trabajo', texto: 'How I work' },
+    { id: 'contacto', texto: 'Contact' },
+  ],
+  hero: {
+    disponible: 'Open to remote roles · US time zones',
+    nombre: 'Francisco Torres Siles',
+    rol: 'Tech Lead · .NET & Azure Architect',
+    resumen:
+      "I'm the engineer teams call when production breaks at 3 AM, and the one they trust to keep it from breaking again. For 15+ years I've built and modernized mission-critical .NET systems for insurance, banking and public-sector organizations in Costa Rica: systems millions of people and thousands of businesses depend on every month. What I do best is move legacy stacks everyone is afraid to touch to cloud-native architectures on Azure, without stopping the business.",
+    ubicacion: 'Cartago, Costa Rica',
+    contactar: "Let's talk",
+    verCasos: 'See case studies',
+  },
+  metricas: [
+    { valor: '15+', etiqueta: 'years', detalle: 'on mission-critical insurance, banking and public-sector systems' },
+    { valor: '15 min → 30 s', etiqueta: 'monthly payroll upload', detalle: 'after replacing the RT Virtual (INS) WCF pipeline' },
+    { valor: '−90%', etiqueta: 'support incidents', detalle: 'in the first months after moving to .NET Core + React on Azure' },
+    { valor: '46 / 0', etiqueta: 'access attempts / successful', detalle: 'black-box test against the production AKS' },
+  ],
+  casos: {
+    titulo: 'Case studies',
+    intro: 'Real problems, what I did and what changed. Clients are listed publicly on my LinkedIn profile.',
+    items: [
+      {
+        id: 'rt-virtual',
+        titulo: 'From 15 minutes to 30 seconds',
+        cliente: 'RT Virtual · Instituto Nacional de Seguros (INS)',
+        contexto:
+          "The system every employer in Costa Rica uses monthly to file payroll and report workplace accidents, one of INS's largest revenue channels. The monthly upload took about 15 minutes on a WCF pipeline.",
+        hice: [
+          'Replaced the WCF pipeline with a .NET Core API with idempotency, retries and full observability.',
+          'Led the re-platform: Azure App Services, BFF, DDD, React, GitHub Actions and Application Insights.',
+        ],
+        resultado:
+          "Uploads dropped to ~30 seconds and support incidents fell ~90%. That result kicked off INS's organization-wide WCF/WebForms → .NET Core + React + Azure modernization program.",
+        tecnologias: ['.NET Core', 'React', 'Azure App Services', 'DDD', 'GitHub Actions', 'Application Insights'],
+      },
+      {
+        id: 'marchamo',
+        titulo: 'Marchamo Digital: a 24x7 RFID platform',
+        cliente: 'Instituto Nacional de Seguros (INS)',
+        contexto:
+          "Modernization of Costa Rica's annual vehicle circulation permit: a cloud-native platform managing the full lifecycle of vehicle RFID tags, with end-to-end traceability, immutable auditing and 24x7 operation.",
+        hice: [
+          "Tech lead, architect and hands-on developer: refinement, acceptance criteria and alignment with the client's PO and business teams.",
+          'Co-designed core areas (AKS + Dapr, API Management, Cosmos DB, Redis, Entra ID) and authored 50+ technical designs: rules engine, idempotency, tag state machine and the SQL → Cosmos DB migration.',
+          'Main developer of the core transactional-states microservice (.NET, Clean Architecture, CQRS, Polly, Redis).',
+          'Built from scratch the enterprise Android app (Kotlin, Jetpack Compose, Hilt, MVI, MSAL) that reads UHF tags with Zebra RFD8500 readers.',
+          "JMeter load tests that found the platform's first bottleneck, a platform health monitor, runbooks and blameless postmortems.",
+        ],
+        resultado:
+          'My reference microservice base is now the standard for new services in the program, and I advised other INS teams on Azure and CI/CD.',
+        tecnologias: ['AKS', 'Dapr', 'Cosmos DB', 'API Management', 'Kotlin', 'Jetpack Compose', 'Zebra RFID'],
+      },
+      {
+        id: 'seguridad-aks',
+        titulo: 'Defense in depth for a production AKS',
+        cliente: "An insurer's digital quoting and issuance platform",
+        contexto:
+          'An insurance platform on AKS with too much public exposure: public LoadBalancers, Swagger and internal routes reachable from the internet.',
+        hice: [
+          'Designed and rolled out 6 layers: Azure Front Door + WAF in blocking mode, App Gateway for Containers locked to the edge, NGINX allow-listing and rate limiting, internal-only services and per-service NetworkPolicies.',
+          'Segmented the cluster with 30 NetworkPolicies (ingress and egress) with zero service disruption, using change windows and rollback plans.',
+          'Remediated web security findings (HSTS, nonce-based CSP, Permissions-Policy, frame-ancestors) and wrote a gap report against SOC 2 and ISO/IEC 27001.',
+          'Designed the move to Azure API Management with a transparent .NET BFF: no consumer had to change.',
+        ],
+        resultado: 'Black-box test in production: 46 access attempts from the internet, 0 successful.',
+        tecnologias: ['AKS', 'Azure Front Door', 'WAF', 'NGINX', 'NetworkPolicies', 'API Management', 'DevSecOps'],
+      },
+      {
+        id: 'ia',
+        titulo: 'AI as an engineering tool, not a demo',
+        cliente: 'Development teams at INS and an insurer',
+        contexto:
+          'Large teams where every user story, design and review depended on who did it. There was no standard an AI could follow.',
+        hice: [
+          "Designed a GitHub Copilot ecosystem of 18 skills and 9 specialized agents that encode the team's standards, from user-story blueprints to PR reviews.",
+          'Built a knowledge base that turns backlog items into structured context for AI agents and generates technical deliverables, with story → design → code traceability.',
+          'Made automated tests a mandatory PR gate across 12 microservice repos (pilot: 4,500+ passing tests).',
+        ],
+        resultado: 'Used daily by developers, the PO and the Scrum Master.',
+        tecnologias: ['GitHub Copilot', 'MCP', 'Semantic Kernel', 'Azure Pipelines'],
+      },
+    ],
+  },
+  propios: {
+    titulo: 'Side projects',
+    intro: 'Open source you can review right now. This very page is built with my UI kit.',
+    items: [
+      {
+        titulo: '@frantsiles accessible UI kit',
+        descripcion:
+          'A React 19 design system meeting WCAG 2.2 AA, with three themes (light, dark and high contrast) and Spanish and English strings.',
+        puntos: [
+          'Nx + pnpm monorepo with three packages published on npm: tokens, icons and components.',
+          'Decisions recorded as ADRs, and one-way layered dependencies enforced by lint.',
+          'Every Storybook story runs as a test with axe in all three themes, plus visual regression in CI.',
+        ],
+        enlaces: [
+          { texto: 'Docs', href: enlaces.kitDocs },
+          { texto: 'Code', href: enlaces.kitRepo },
+          { texto: 'npm', href: enlaces.kitNpm },
+        ],
+        tecnologias: ['React 19', 'TypeScript', 'Tailwind CSS 4', 'React Aria', 'Storybook', 'Vitest', 'Nx'],
+      },
+      {
+        titulo: 'UI kit demo',
+        descripcion:
+          'Real app screens (sign-up, multi-step checkout, data panel, customer profile) built only with the published packages.',
+        puntos: [
+          'Tests the kit the way any team would use it and surfaces missing components.',
+          "Keeps a live list of missing components that feeds the kit's roadmap.",
+        ],
+        enlaces: [
+          { texto: 'Live demo', href: enlaces.demo },
+          { texto: 'Code', href: enlaces.demoRepo },
+        ],
+        tecnologias: ['React', 'Vite', 'GitHub Pages'],
+      },
+      {
+        titulo: 'open-agent-ia',
+        descripcion:
+          'An AI agent with a web UI and multiple LLM providers (Ollama, LM Studio, OpenAI, Groq, Anthropic), designed to run locally.',
+        puntos: [
+          'Chat, Agent (ReAct loop with tools) and Plan (plan, approve, execute) modes.',
+          'Semantic workspace RAG with ChromaDB and a persistent knowledge base.',
+        ],
+        enlaces: [{ texto: 'Code', href: enlaces.agente }],
+        tecnologias: ['Python', 'FastAPI', 'ChromaDB', 'WebSocket', 'SQLite'],
+      },
+    ],
+  },
+  experiencia: {
+    titulo: 'Experience',
+    intro: 'From warehouse floors with RFID scanners to leading national platforms on Azure.',
+    items: [
+      {
+        cargo: 'Senior .NET / Azure Engineer · Cloud Security & DevSecOps',
+        empresa: 'Novacomp',
+        periodo: 'Oct 2026 – present',
+        desde: '2026-10',
+        resumen:
+          "An insurer's digital quoting and issuance platform: grew from feature development into AKS infrastructure and security.",
+        actual: true,
+      },
+      {
+        cargo: 'Tech Lead, Software Architect & Senior Developer',
+        empresa: 'Novacomp · Marchamo Digital (INS)',
+        periodo: 'Apr 2025 – present',
+        desde: '2025-04',
+        resumen:
+          'Technical leadership, architecture and development of the cloud-native vehicle permit platform, including the RFID Android app.',
+        actual: true,
+      },
+      {
+        cargo: 'Senior Software Engineer / Technical Lead',
+        empresa: 'Novacomp',
+        periodo: 'Nov 2016 – Apr 2025',
+        desde: '2016-11',
+        resumen:
+          "De facto technical lead on mission-critical systems for INS, BCR, JPS, TEC and SINIRUBE. Started Grupo-INS/ui-kit, INS's official React design system (525+ downloads).",
+      },
+      {
+        cargo: 'Systems Analyst',
+        empresa: 'Lidersoft',
+        periodo: 'Jun 2015 – Nov 2016',
+        desde: '2015-06',
+        resumen: "Lead developer of a custom ERP for Costa Rica's national fire department (ASP.NET MVC, WCF, SQL Server).",
+      },
+      {
+        cargo: 'Software Developer',
+        empresa: 'Grupo Diverscan',
+        periodo: 'Aug 2012 – May 2015',
+        desde: '2012-08',
+        resumen:
+          'RFID and mobile inventory solutions for Heinz, Dos Pinos, Chiquita, TSE and others, on Zebra and Motorola handhelds. Where I learned that great software starts with understanding the business.',
+      },
+      {
+        cargo: 'Software Developer',
+        empresa: 'Indico',
+        periodo: 'May 2011 – Jun 2012',
+        desde: '2011-05',
+        resumen: 'Delphi business systems integrated with QuickBooks for SMBs across several industries.',
+      },
+    ],
+  },
+  comoTrabajo: {
+    titulo: 'How I work',
+    items: [
+      {
+        titulo: 'Business first',
+        texto: 'I started on warehouse floors with RFID scanners, and I still talk to end users before writing code.',
+      },
+      {
+        titulo: 'I lead through ambiguity',
+        texto: 'Refinement, technical decisions and stakeholder alignment, from executives to the operations floor.',
+      },
+      {
+        titulo: 'I grow people',
+        texto: 'Several engineers I mentored now lead their own modules.',
+      },
+      {
+        titulo: 'AI in real workflows',
+        texto: 'MCP, Semantic Kernel and Copilot agents as everyday working tools, with standards and traceability.',
+      },
+    ],
+  },
+  stack: {
+    titulo: 'Stack',
+    grupos: [
+      { titulo: 'Backend', items: ['.NET / C#', 'ASP.NET Core', 'Clean Architecture', 'DDD', 'CQRS', 'Microservices', 'SQL Server'] },
+      { titulo: 'Azure & cloud', items: ['AKS', 'Dapr', 'API Management', 'Front Door + WAF', 'Functions', 'Service Bus', 'Event Hub', 'Cosmos DB', 'Entra ID'] },
+      { titulo: 'Frontend & mobile', items: ['React', 'TypeScript', 'Design systems', 'Accessibility', 'Kotlin', 'Jetpack Compose'] },
+      { titulo: 'DevSecOps & AI', items: ['GitHub Actions', 'Azure Pipelines', 'NetworkPolicies', 'SOC 2 / ISO 27001', 'MCP', 'Semantic Kernel', 'GitHub Copilot'] },
+    ],
+  },
+  formacion: {
+    titulo: 'Education',
+    estudios: [
+      { titulo: "Licentiate degree in Systems Engineering", lugar: 'Universidad Fidélitas', periodo: '2014 – 2018' },
+      { titulo: "Bachelor's degree in Software & Systems Engineering", lugar: 'Universidad Americana', periodo: '2009 – 2012' },
+      { titulo: "Master's in Industrial & Organizational Psychology (coursework completed)", lugar: 'Universidad Latina', periodo: '2014 – 2016' },
+    ],
+    certificacionesTitulo: 'Certifications',
+    certificaciones: [
+      'Microsoft Certified Professional (MCPS)',
+      'Practical GitHub Actions',
+      'Communicating with Executives',
+      'Unit Testing in ASP.NET Core 6 Blazor',
+      'Building a PWA with ASP.NET Core 6 Blazor',
+    ],
+    idiomasTitulo: 'Languages',
+    idiomas: 'Native Spanish · Full professional English',
+  },
+  contacto: {
+    titulo: 'Modernizing a critical .NET platform or bringing AI into real engineering workflows?',
+    texto: "I'm open to senior engineering and tech lead roles, remote and US-timezone friendly. Let's talk.",
+    correo: 'Email me',
+    linkedin: 'LinkedIn',
+    github: 'GitHub',
+  },
+  pie: {
+    hecho: 'Built with my accessible UI kit @frantsiles.',
+    kit: 'See the kit',
+    codigo: 'Source of this page',
+    legal: '© 2026 Francisco Torres Siles',
+  },
+};
+
+export const contenido: Record<Idioma, Contenido> = { es, en };

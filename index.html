@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Francisco Torres Siles · Tech Lead .NET y Azure</title>
+    <meta
+      name="description"
+      content="Tech Lead y arquitecto .NET / Azure con más de 15 años modernizando sistemas críticos de seguros, banca y sector público. Seguridad en AKS, DevSecOps y agentes de IA en producción."
+    />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Francisco Torres Siles · Tech Lead .NET y Azure" />
+    <meta
+      property="og:description"
+      content="Modernizo sistemas críticos .NET hacia Azure sin detener el negocio. Seguridad en AKS, DevSecOps y agentes de IA en flujos reales."
+    />
+    <meta property="og:url" content="https://frantsiles.github.io/" />
+    <link rel="canonical" href="https://frantsiles.github.io/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Tema antes de pintar, para no destellar en claro con el sistema en oscuro
+      try {
+        var t = localStorage.getItem('portafolio:tema');
+        if (!t && matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t === 'dark' || t === 'high-contrast') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="bg-ui-surface text-ui-fg">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

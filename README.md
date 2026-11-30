@@ -1,0 +1,32 @@
+# frantsiles.github.io
+
+Página personal de **Francisco Torres Siles**: Tech Lead y arquitecto .NET / Azure.
+
+**En vivo:** https://frantsiles.github.io/
+
+Está hecha solo con mi UI kit accesible [`@frantsiles/components`](https://www.npmjs.com/package/@frantsiles/components),
+igual que la [demo del kit](https://github.com/frantsiles/react-ui-kit-demo): sirve de
+portafolio y de prueba real del kit. Lo que el kit no tenía está en [FALTANTES.md](FALTANTES.md).
+
+- Español e inglés (`?lang=en` abre directo en inglés), tema claro y oscuro.
+- Todo el texto vive en [`src/contenido.ts`](src/contenido.ts), en los dos idiomas.
+
+## Desarrollo
+
+Node 24.
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # tipa y compila en dist/
+```
+
+## Publicación
+
+Cada push a `main` compila y publica en GitHub Pages
+([`.github/workflows/pages.yml`](.github/workflows/pages.yml)). En el repo, *Settings → Pages →
+Source* debe estar en **GitHub Actions**.
+
+## Licencia
+
+Código MIT. El contenido (textos sobre mi experiencia) es mío.

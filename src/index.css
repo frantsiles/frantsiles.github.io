@@ -1,0 +1,17 @@
+/* La misma configuración que indica el README de @frantsiles/components */
+@import "tailwindcss";
+@import "@frantsiles/core/styles/tokens.css";
+@import "@frantsiles/core/styles/theme.css";
+
+@source "../node_modules/@frantsiles";
+
+/* Los enlaces del menú llevan a secciones: que no queden bajo el encabezado fijo */
+html {
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

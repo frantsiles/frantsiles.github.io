@@ -1,0 +1,441 @@
+import {
+  AppShell,
+  Badge,
+  Card,
+  CardBody,
+  CardFooter,
+  CardHeader,
+  Container,
+  Footer,
+  FooterLink,
+  FooterSection,
+  Grid,
+  Header,
+  Heading,
+  IconButton,
+  Inline,
+  Link,
+  NavBarLink,
+  Stack,
+  Stat,
+  Tag,
+  Text,
+  Timeline,
+  TimelineItem,
+  ToggleButtonGroup,
+  ToggleButtonGroupItem,
+} from '@frantsiles/components';
+import { focusRing } from '@frantsiles/core';
+import { IconArrowDown, IconExternalLink, IconMail, IconMoon, IconSun } from '@frantsiles/icons';
+import { useEffect, type ReactNode } from 'react';
+import { contenido, enlaces, type Contenido, type Idioma } from './contenido';
+import { usePreferencias } from './preferencias';
+
+export function App() {
+  const { idioma } = usePreferencias();
+  const t = contenido[idioma];
+
+  useEffect(() => {
+    document.title = t.meta.titulo;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.descripcion);
+  }, [t]);
+
+  return (
+    <AppShell
+      header={
+        <Header
+          sticky
+          brand={<Marca />}
+          navigationLabel={t.ui.navegacion}
+          navigation={t.nav.map((item) => (
+            <NavBarLink key={item.id} href={`#${item.id}`}>
+              {item.texto}
+            </NavBarLink>
+          ))}
+          actions={<Controles t={t} />}
+        />
+      }
+      footer={<Pie t={t} />}
+    >
+      <Hero t={t} />
+      <Casos t={t} />
+      <Proyectos t={t} />
+      <Experiencia t={t} />
+      <ComoTrabajo t={t} />
+      <Contacto t={t} />
+    </AppShell>
+  );
+}
+
+function Marca() {
+  return (
+    <a href="#inicio" className={`${focusRing} rounded-sm font-ui-semibold text-ui-fg no-underline`}>
+      Francisco <span className="text-ui-primary">Torres Siles</span>
+    </a>
+  );
+}
+
+function Controles({ t }: { t: Contenido }) {
+  const { tema, setTema, idioma, setIdioma } = usePreferencias();
+  const oscuro = tema === 'dark';
+  return (
+    <>
+      <ToggleButtonGroup
+        aria-label={t.ui.idioma}
+        size="sm"
+        value={[idioma]}
+        onChange={(valor) => {
+          const nuevo = valor[0];
+          if (nuevo === 'es' || nuevo === 'en') setIdioma(nuevo satisfies Idioma);
+        }}
+      >
+        <ToggleButtonGroupItem value="es" aria-label="Español">
+          ES
+        </ToggleButtonGroupItem>
+        <ToggleButtonGroupItem value="en" aria-label="English">
+          EN
+        </ToggleButtonGroupItem>
+      </ToggleButtonGroup>
+      <IconButton
+        size="sm"
+        variant="ghost"
+        label={oscuro ? t.ui.temaClaro : t.ui.temaOscuro}
+        onClick={() => setTema(oscuro ? 'light' : 'dark')}
+      >
+        {oscuro ? <IconSun /> : <IconMoon />}
+      </IconButton>
+    </>
+  );
+}
+
+/** Sección de la página con su título de nivel 2, enlazable desde el menú. */
+function Seccion({
+  id,
+  titulo,
+  intro,
+  muted = false,
+  children,
+}: {
+  id: string;
+  titulo: string;
+  intro?: string;
+  muted?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <section
+      id={id}
+      aria-labelledby={`${id}-titulo`}
+      className={muted ? 'bg-ui-surface-muted py-ui-2xl' : 'py-ui-2xl'}
+    >
+      <Container width="xl">
+        <Stack gap="xl">
+          <Stack gap="sm">
+            <Heading level={2} size="xl" id={`${id}-titulo`}>
+              {titulo}
+            </Heading>
+            {intro && (
+              <Text tone="muted" variant="body-lg" className="max-w-(--ui-measure)">
+                {intro}
+              </Text>
+            )}
+          </Stack>
+          {children}
+        </Stack>
+      </Container>
+    </section>
+  );
+}
+
+function Hero({ t }: { t: Contenido }) {
+  return (
+    <section id="inicio" aria-labelledby="inicio-titulo" className="py-ui-2xl">
+      <Container width="xl">
+        <Stack gap="xl">
+          <Stack gap="lg" align="start">
+            <Badge tone="success">{t.hero.disponible}</Badge>
+            <Stack gap="sm">
+              <Heading level={1} size="display" id="inicio-titulo">
+                {t.hero.nombre}
+              </Heading>
+              <Text variant="body-lg" weight="semibold" tone="primary">
+                {t.hero.rol}
+              </Text>
+              <Text tone="muted" variant="caption">
+                {t.hero.ubicacion}
+              </Text>
+            </Stack>
+            <Text variant="body-lg" className="max-w-(--ui-measure)">
+              {t.hero.resumen}
+            </Text>
+            <Inline gap="sm" wrap>
+              <a href="#contacto" className={botonEnlace('solid')}>
+                <IconMail aria-hidden="true" />
+                {t.hero.contactar}
+              </a>
+              <a href="#casos" className={botonEnlace('outline')}>
+                {t.hero.verCasos}
+                <IconArrowDown aria-hidden="true" />
+              </a>
+            </Inline>
+          </Stack>
+          <Grid columns={{ base: 1, sm: 2, lg: 4 }} gap="md">
+            {t.metricas.map((m) => (
+              <Stat key={m.etiqueta} label={m.etiqueta} value={m.valor} description={m.detalle} />
+            ))}
+          </Grid>
+        </Stack>
+      </Container>
+    </section>
+  );
+}
+
+function Casos({ t }: { t: Contenido }) {
+  return (
+    <Seccion id="casos" titulo={t.casos.titulo} intro={t.casos.intro} muted>
+      <Grid columns={{ base: 1, lg: 2 }} gap="lg">
+        {t.casos.items.map((caso) => (
+          <Card key={caso.id} as="article" variant="raised" className="h-full">
+            <CardHeader title={caso.titulo} description={caso.cliente} />
+            <CardBody>
+              <Stack gap="md">
+                <Text>{caso.contexto}</Text>
+                <Stack gap="xs">
+                  <Heading level={4} size="sm">
+                    {t.ui.loQueHice}
+                  </Heading>
+                  <ul className="m-0 list-disc space-y-ui-xs ps-ui-lg text-ui-body">
+                    {caso.hice.map((linea) => (
+                      <li key={linea}>{linea}</li>
+                    ))}
+                  </ul>
+                </Stack>
+                <Stack gap="xs">
+                  <Heading level={4} size="sm">
+                    {t.ui.resultado}
+                  </Heading>
+                  <Text weight="medium">{caso.resultado}</Text>
+                </Stack>
+              </Stack>
+            </CardBody>
+            <CardFooter align="start">
+              <Etiquetas items={caso.tecnologias} />
+            </CardFooter>
+          </Card>
+        ))}
+      </Grid>
+    </Seccion>
+  );
+}
+
+function Proyectos({ t }: { t: Contenido }) {
+  return (
+    <Seccion id="proyectos" titulo={t.propios.titulo} intro={t.propios.intro}>
+      <Grid columns={{ base: 1, md: 2, lg: 3 }} gap="lg">
+        {t.propios.items.map((p) => (
+          <Card key={p.titulo} as="article" className="h-full">
+            <CardHeader title={p.titulo} />
+            <CardBody>
+              <Stack gap="md">
+                <Text>{p.descripcion}</Text>
+                <ul className="m-0 list-disc space-y-ui-xs ps-ui-lg text-ui-body-sm text-ui-fg-muted">
+                  {p.puntos.map((punto) => (
+                    <li key={punto}>{punto}</li>
+                  ))}
+                </ul>
+                <Etiquetas items={p.tecnologias} />
+              </Stack>
+            </CardBody>
+            <CardFooter align="start">
+              <Inline gap="md" wrap>
+                {p.enlaces.map((e) => (
+                  <Link key={e.href} href={e.href} external newTabLabel={t.ui.nuevaPestana}>
+                    {e.texto}
+                  </Link>
+                ))}
+              </Inline>
+            </CardFooter>
+          </Card>
+        ))}
+      </Grid>
+    </Seccion>
+  );
+}
+
+function Experiencia({ t }: { t: Contenido }) {
+  return (
+    <Seccion id="experiencia" titulo={t.experiencia.titulo} intro={t.experiencia.intro} muted>
+      <Grid columns={{ base: 1, lg: 3 }} gap="xl">
+        <div className="@ui-lg:col-span-2">
+          <Timeline>
+            {t.experiencia.items.map((p) => (
+              <TimelineItem
+                key={`${p.empresa}-${p.desde}`}
+                tone={p.actual ? 'primary' : 'neutral'}
+                title={
+                  <>
+                    <strong className="font-ui-semibold">{p.cargo}</strong> · {p.empresa}
+                  </>
+                }
+                time={p.periodo}
+                dateTime={p.desde}
+              >
+                {p.resumen}
+              </TimelineItem>
+            ))}
+          </Timeline>
+        </div>
+        <Stack gap="lg">
+          <Stack gap="sm">
+            <Heading level={3} size="md">
+              {t.formacion.titulo}
+            </Heading>
+            <ul className="m-0 list-none space-y-ui-sm p-0">
+              {t.formacion.estudios.map((e) => (
+                <li key={e.titulo}>
+                  <Text weight="medium">{e.titulo}</Text>
+                  <Text variant="body-sm" tone="muted">
+                    {e.lugar} · {e.periodo}
+                  </Text>
+                </li>
+              ))}
+            </ul>
+          </Stack>
+          <Stack gap="sm">
+            <Heading level={3} size="md">
+              {t.formacion.certificacionesTitulo}
+            </Heading>
+            <ul className="m-0 list-disc space-y-ui-xs ps-ui-lg text-ui-body-sm">
+              {t.formacion.certificaciones.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+          </Stack>
+          <Stack gap="sm">
+            <Heading level={3} size="md">
+              {t.formacion.idiomasTitulo}
+            </Heading>
+            <Text variant="body-sm">{t.formacion.idiomas}</Text>
+          </Stack>
+        </Stack>
+      </Grid>
+    </Seccion>
+  );
+}
+
+function ComoTrabajo({ t }: { t: Contenido }) {
+  return (
+    <Seccion id="como-trabajo" titulo={t.comoTrabajo.titulo}>
+      <Stack gap="2xl">
+        <Grid columns={{ base: 1, sm: 2, lg: 4 }} gap="lg">
+          {t.comoTrabajo.items.map((p) => (
+            <Card key={p.titulo} variant="subtle" className="h-full">
+              <CardHeader title={p.titulo} />
+              <CardBody>
+                <Text variant="body-sm">{p.texto}</Text>
+              </CardBody>
+            </Card>
+          ))}
+        </Grid>
+        <Stack gap="lg">
+          <Heading level={3} size="md">
+            {t.stack.titulo}
+          </Heading>
+          <Grid columns={{ base: 1, sm: 2, lg: 4 }} gap="lg">
+            {t.stack.grupos.map((g) => (
+              <Stack key={g.titulo} gap="sm">
+                <Text weight="semibold">{g.titulo}</Text>
+                <Etiquetas items={g.items} />
+              </Stack>
+            ))}
+          </Grid>
+        </Stack>
+      </Stack>
+    </Seccion>
+  );
+}
+
+function Contacto({ t }: { t: Contenido }) {
+  return (
+    <section id="contacto" aria-labelledby="contacto-titulo" className="bg-ui-surface-muted py-ui-2xl">
+      <Container width="md">
+        <Stack gap="lg" align="center" className="text-center">
+          <Heading level={2} size="lg" id="contacto-titulo">
+            {t.contacto.titulo}
+          </Heading>
+          <Text variant="body-lg" tone="muted">
+            {t.contacto.texto}
+          </Text>
+          <Inline gap="sm" wrap justify="center">
+            <a href={enlaces.correo} className={botonEnlace('solid')}>
+              <IconMail aria-hidden="true" />
+              {t.contacto.correo}
+            </a>
+            <a href={enlaces.linkedin} target="_blank" rel="noreferrer" className={botonEnlace('outline')}>
+              {t.contacto.linkedin}
+              <IconExternalLink aria-hidden="true" />
+              <span className="sr-only">{t.ui.nuevaPestana}</span>
+            </a>
+            <a href={enlaces.github} target="_blank" rel="noreferrer" className={botonEnlace('outline')}>
+              {t.contacto.github}
+              <IconExternalLink aria-hidden="true" />
+              <span className="sr-only">{t.ui.nuevaPestana}</span>
+            </a>
+          </Inline>
+          <Text variant="body-sm" tone="muted">
+            {enlaces.correoTexto}
+          </Text>
+        </Stack>
+      </Container>
+    </section>
+  );
+}
+
+function Pie({ t }: { t: Contenido }) {
+  return (
+    <Footer
+      brand={
+        <Text tone="muted" variant="body-sm">
+          {t.pie.hecho}
+        </Text>
+      }
+      legal={
+        <Text variant="caption" tone="muted">
+          {t.pie.legal}
+        </Text>
+      }
+    >
+      <FooterSection title="@frantsiles">
+        <FooterLink href={enlaces.kitDocs} external>
+          {t.pie.kit}
+        </FooterLink>
+        <FooterLink href={enlaces.repoPortafolio} external>
+          {t.pie.codigo}
+        </FooterLink>
+      </FooterSection>
+    </Footer>
+  );
+}
+
+function Etiquetas({ items }: { items: string[] }) {
+  return (
+    <ul className="m-0 flex list-none flex-wrap gap-ui-xs p-0">
+      {items.map((item) => (
+        <li key={item}>
+          <Tag size="sm">{item}</Tag>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * Enlace con aspecto de botón. El kit no tiene todavía un `Button` que
+ * renderice `<a>` (ver FALTANTES.md); mismas clases que su variante, así que se replica su estilo aquí.
+ */
+function botonEnlace(variant: 'solid' | 'outline') {
+  const base = `${focusRing} inline-flex min-h-ui-control-md items-center justify-center gap-ui-xs rounded-md border px-4 text-ui-label font-ui-medium no-underline transition-colors duration-(--ui-duration-fast) [&_svg]:size-4`;
+  return variant === 'solid'
+    ? `${base} border-transparent bg-ui-primary text-ui-surface hover:bg-ui-primary-hover`
+    : `${base} border-ui-primary text-ui-primary hover:bg-ui-primary-soft`;
+}
