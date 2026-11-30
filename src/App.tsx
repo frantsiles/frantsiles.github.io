@@ -78,7 +78,7 @@ export function App() {
 
 function Marca() {
   return (
-    <a href="#inicio" className={`${focusRing} rounded-sm font-ui-semibold text-ui-fg no-underline`}>
+    <a href="#inicio" className={`${focusRing} rounded-ui-sm font-ui-semibold text-ui-fg no-underline`}>
       Francisco <span className="text-ui-primary">Torres Siles</span>
     </a>
   );
@@ -498,7 +498,7 @@ function Etiquetas({ items }: { items: string[] }) {
  * renderice `<a>` (ver FALTANTES.md); mismas clases que su variante, así que se replica su estilo aquí.
  */
 function botonEnlace(variant: 'solid' | 'outline') {
-  const base = `${focusRing} inline-flex min-h-ui-control-md items-center justify-center gap-ui-xs rounded-md border px-4 text-ui-label font-ui-medium no-underline transition-colors duration-(--ui-duration-fast) [&_svg]:size-4`;
+  const base = `${focusRing} inline-flex min-h-ui-control-md items-center justify-center gap-ui-xs rounded-ui-md border px-4 text-ui-label font-ui-medium no-underline transition-colors duration-(--ui-duration-fast) [&_svg]:size-4`;
   return variant === 'solid'
     ? `${base} border-transparent bg-ui-primary text-ui-surface hover:bg-ui-primary-hover`
     : `${base} border-ui-primary text-ui-primary hover:bg-ui-primary-soft`;

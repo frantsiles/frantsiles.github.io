@@ -2,6 +2,8 @@
 @import "tailwindcss";
 @import "@frantsiles/core/styles/tokens.css";
 @import "@frantsiles/core/styles/theme.css";
+/* Marca del sitio (ADR 0009 del kit): cian, títulos en JetBrains Mono, esquinas casi rectas */
+@import "@frantsiles/core/styles/brands/tecnologia.css";
 
 @source "../node_modules/@frantsiles";
 
