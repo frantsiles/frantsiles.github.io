@@ -196,8 +196,10 @@ const es: Contenido = {
         contexto:
           'Modernización del marchamo, el permiso anual de circulación de Costa Rica: una plataforma cloud-native que gestiona el ciclo de vida completo de los tags RFID de los vehículos, con trazabilidad, auditoría inmutable y operación 24x7.',
         hice: [
-          'Tech lead, arquitecto y desarrollador: refinamiento, criterios de aceptación y alineación con el PO y negocio del cliente.',
-          'Co-diseñé áreas núcleo (AKS + Dapr, API Management, Cosmos DB, Redis, Entra ID) y escribí más de 50 diseños técnicos: motor de reglas, idempotencia, máquina de estados del tag y migración SQL → Cosmos DB.',
+          'Estuve desde el levantamiento y el análisis hasta la arquitectura, hombro a hombro con el arquitecto general, que aceptaba o refinaba mis propuestas. Como tech lead llevé el refinamiento y los criterios de aceptación con el PO y el negocio del cliente.',
+          'La solución partió de mis demos y proyectos previos (Web API, React y el UI kit del INS) y la construimos junto con bSide, Microsoft y GBM.',
+          'Diseñé el modelo de datos: primero entidad-relación para SQL Managed Instance y, al pasar a Cosmos DB, el nuevo esquema de documentos y colecciones.',
+          'Por mi experiencia previa en RFID, lideré la Cadena de Custodia Digital de los tags. Co-diseñé áreas núcleo (AKS + Dapr, API Management, Cosmos DB, Redis, Entra ID) y escribí más de 50 diseños técnicos: motor de reglas, idempotencia y máquina de estados del tag.',
           'Desarrollador principal del microservicio de estados transaccionales (.NET, Clean Architecture, CQRS, Polly, Redis).',
           'Construí desde cero la app Android empresarial (Kotlin, Jetpack Compose, Hilt, MVI, MSAL) que lee tags UHF con lectores Zebra RFD8500.',
           'Pruebas de carga con JMeter que encontraron el primer cuello de botella, monitor de salud de la plataforma, runbooks y postmortems sin culpables.',
@@ -223,7 +225,7 @@ const es: Contenido = {
       },
       {
         id: 'ia',
-        titulo: 'IA como herramienta de ingeniería, no como demo',
+        titulo: 'IA en el equipo: el doble de capacidad y un cuello de botella nuevo',
         cliente: 'Equipos de desarrollo en programas del INS y de una aseguradora',
         contexto:
           'Equipos grandes donde cada historia de usuario, diseño y revisión dependía de quién la hiciera. Faltaba un estándar que la IA pudiera seguir.',
@@ -231,8 +233,10 @@ const es: Contenido = {
           'Diseñé un ecosistema de GitHub Copilot con 18 skills y 9 agentes especializados que codifican los estándares del equipo, desde la plantilla de la historia hasta la revisión del PR.',
           'Construí una base de conocimiento que convierte los ítems del backlog en contexto estructurado para agentes y genera entregables técnicos, con trazabilidad historia → diseño → código.',
           'Hice de las pruebas automatizadas una puerta obligatoria de PR en 12 repos de microservicios (piloto: más de 4 500 pruebas en verde).',
+          'Cuando la revisión y QA pasaron a ser el cuello de botella, reorganizamos el flujo por niveles con CI/CD y un agente de revisión: N1 automático (sigue el estándar, no trae secretos), N2 revisor con IA (hace lo que pide la historia, sin errores, con el enfoque acordado), N3 QA contra los criterios de aceptación, N4 negocio en el ambiente de QA y N5 preproducción y producción.',
         ],
-        resultado: 'La usan a diario desarrolladores, el PO y el Scrum Master.',
+        resultado:
+          'Cada persona pasó de 3 a 5–6 tareas en el mismo tiempo presupuestado, y las historias crecieron de cambios puntuales a funcionalidades completas. Los errores de descuido, como una validación olvidada, prácticamente desaparecieron: los que quedan vienen de APIs externas, permisos o requisitos que cambian.',
         tecnologias: ['GitHub Copilot', 'MCP', 'Semantic Kernel', 'Azure Pipelines'],
       },
     ],
@@ -443,8 +447,6 @@ const es: Contenido = {
       'Microsoft Certified Professional (MCPS)',
       'Practical GitHub Actions',
       'Communicating with Executives',
-      'Unit Testing in ASP.NET Core 6 Blazor',
-      'Building a PWA with ASP.NET Core 6 Blazor',
     ],
     idiomasTitulo: 'Idiomas',
     idiomas: 'Español nativo · Inglés B2 (EF SET)',
@@ -533,8 +535,10 @@ const en: Contenido = {
         contexto:
           "Modernization of Costa Rica's annual vehicle circulation permit: a cloud-native platform managing the full lifecycle of vehicle RFID tags, with end-to-end traceability, immutable auditing and 24x7 operation.",
         hice: [
-          "Tech lead, architect and hands-on developer: refinement, acceptance criteria and alignment with the client's PO and business teams.",
-          'Co-designed core areas (AKS + Dapr, API Management, Cosmos DB, Redis, Entra ID) and authored 50+ technical designs: rules engine, idempotency, tag state machine and the SQL → Cosmos DB migration.',
+          "Involved from requirements and analysis through architecture, side by side with the chief architect, who accepted or refined my proposals. As tech lead I ran refinement and acceptance criteria with the client's PO and business teams.",
+          "The solution grew out of my earlier demos and projects (Web API, React and INS's UI kit), built together with bSide, Microsoft and GBM.",
+          'Designed the data model: first an entity-relationship schema for SQL Managed Instance and, after the move to Cosmos DB, the new document and collection design.',
+          'Drawing on my RFID background, I led the Digital Chain of Custody for the tags. Co-designed core areas (AKS + Dapr, API Management, Cosmos DB, Redis, Entra ID) and authored 50+ technical designs: rules engine, idempotency and the tag state machine.',
           'Main developer of the core transactional-states microservice (.NET, Clean Architecture, CQRS, Polly, Redis).',
           'Built from scratch the enterprise Android app (Kotlin, Jetpack Compose, Hilt, MVI, MSAL) that reads UHF tags with Zebra RFD8500 readers.',
           "JMeter load tests that found the platform's first bottleneck, a platform health monitor, runbooks and blameless postmortems.",
@@ -560,7 +564,7 @@ const en: Contenido = {
       },
       {
         id: 'ia',
-        titulo: 'AI as an engineering tool, not a demo',
+        titulo: 'AI on the team: twice the capacity and a new bottleneck',
         cliente: 'Development teams at INS and an insurer',
         contexto:
           'Large teams where every user story, design and review depended on who did it. There was no standard an AI could follow.',
@@ -568,8 +572,10 @@ const en: Contenido = {
           "Designed a GitHub Copilot ecosystem of 18 skills and 9 specialized agents that encode the team's standards, from user-story blueprints to PR reviews.",
           'Built a knowledge base that turns backlog items into structured context for AI agents and generates technical deliverables, with story → design → code traceability.',
           'Made automated tests a mandatory PR gate across 12 microservice repos (pilot: 4,500+ passing tests).',
+          'When code review and QA became the bottleneck, we restructured the flow into levels with CI/CD and a review agent: L1 automated (follows the standard, no secrets), L2 reviewer plus AI (does what the story asks, no errors, agreed approach), L3 QA against acceptance criteria, L4 business users in the QA environment and L5 pre-production and production.',
         ],
-        resultado: 'Used daily by developers, the PO and the Scrum Master.',
+        resultado:
+          'Each person went from 3 to 5–6 tasks in the same budgeted time, and stories grew from small changes into complete features. Careless mistakes, like a forgotten validation, all but disappeared: what remains comes from external APIs, permissions or changing requirements.',
         tecnologias: ['GitHub Copilot', 'MCP', 'Semantic Kernel', 'Azure Pipelines'],
       },
     ],
@@ -778,8 +784,6 @@ const en: Contenido = {
       'Microsoft Certified Professional (MCPS)',
       'Practical GitHub Actions',
       'Communicating with Executives',
-      'Unit Testing in ASP.NET Core 6 Blazor',
-      'Building a PWA with ASP.NET Core 6 Blazor',
     ],
     idiomasTitulo: 'Languages',
     idiomas: 'Native Spanish · English B2 (EF SET)',
