@@ -317,7 +317,7 @@ const es: Contenido = {
             periodo: 'abr. 2025 – hoy',
             desde: '2025-04',
             resumen:
-              'Liderazgo técnico, arquitectura y desarrollo de la plataforma cloud-native del marchamo, incluida la app Android con RFID.',
+              'Liderazgo técnico, arquitectura y desarrollo de la plataforma cloud-native del marchamo, incluida la app Android con RFID. En producción desde noviembre de 2026; sigo dando soporte.',
             actual: true,
           },
           {
@@ -352,7 +352,7 @@ const es: Contenido = {
             periodo: 'ago. 2012 – may. 2015',
             desde: '2012-08',
             resumen:
-              'Trazabilidad con RFID e inventario móvil para Chiquita Brands, Heinz, Dos Pinos y el Tribunal Supremo de Elecciones, en terminales Zebra y Motorola. En elecciones municipales y presidenciales trabajé en el control de tulas, documentos y accesos con RFID, bandas y fajas de seguridad. Ahí aprendí a fondo inventarios, movimientos y procesos logísticos: la base de la Cadena de Custodia Digital que hoy lidero en Marchamo Digital.',
+              'Trazabilidad con RFID e inventario móvil para Chiquita Brands, Heinz, Dos Pinos y el Tribunal Supremo de Elecciones, en terminales Zebra y Motorola. En elecciones municipales y presidenciales trabajé en el control de tulas, documentos y accesos con RFID, bandas y fajas de seguridad. Ahí aprendí a fondo inventarios, movimientos y procesos logísticos: la base de la Cadena de Custodia Digital que años después lideré en Marchamo Digital.',
           },
         ],
       },
@@ -659,7 +659,7 @@ const en: Contenido = {
             periodo: 'Apr 2025 – present',
             desde: '2025-04',
             resumen:
-              'Technical leadership, architecture and development of the cloud-native vehicle permit platform, including the RFID Android app.',
+              'Technical leadership, architecture and development of the cloud-native vehicle permit platform, including the RFID Android app. Live in production since November 2026; I still provide support.',
             actual: true,
           },
           {
@@ -694,7 +694,7 @@ const en: Contenido = {
             periodo: 'Aug 2012 – May 2015',
             desde: '2012-08',
             resumen:
-              "RFID traceability and mobile inventory for Chiquita Brands, Heinz, Dos Pinos and Costa Rica's Supreme Electoral Tribunal, on Zebra and Motorola handhelds. In municipal and presidential elections I worked on tracking sealed election-material bags, documents and access with RFID, security bands and seals. That's where I mastered inventory, stock movements and logistics processes: the foundation of the Digital Chain of Custody I now lead on Marchamo Digital.",
+              "RFID traceability and mobile inventory for Chiquita Brands, Heinz, Dos Pinos and Costa Rica's Supreme Electoral Tribunal, on Zebra and Motorola handhelds. In municipal and presidential elections I worked on tracking sealed election-material bags, documents and access with RFID, security bands and seals. That's where I mastered inventory, stock movements and logistics processes: the foundation of the Digital Chain of Custody I went on to lead on Marchamo Digital.",
           },
         ],
       },
