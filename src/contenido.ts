@@ -44,14 +44,22 @@ export interface ProyectoPropio {
   tecnologias: string[];
 }
 
-export interface Puesto {
+export interface Rol {
   cargo: string;
-  empresa: string;
   periodo: string;
-  /** Año de inicio para `<time>`. */
+  /** Año y mes de inicio para `<time>`. */
   desde: string;
   resumen: string;
   actual?: boolean;
+}
+
+export interface Puesto {
+  empresa: string;
+  periodo: string;
+  desde: string;
+  actual?: boolean;
+  /** Uno o más roles en la empresa, del más reciente al más antiguo. */
+  roles: Rol[];
 }
 
 export interface Noticia {
@@ -280,52 +288,75 @@ const es: Contenido = {
     intro: 'De los pisos de bodega con escáneres RFID a liderar plataformas nacionales en Azure.',
     items: [
       {
-        cargo: 'Senior .NET / Azure Engineer · Seguridad cloud y DevSecOps',
         empresa: 'Novacomp',
-        periodo: 'oct. 2026 – hoy',
-        desde: '2026-10',
-        resumen:
-          'Plataforma digital de cotización y emisión para una aseguradora: del desarrollo de funcionalidades a la infraestructura y seguridad del AKS.',
-        actual: true,
-      },
-      {
-        cargo: 'Tech Lead, arquitecto de software y desarrollador senior',
-        empresa: 'Novacomp · Marchamo Digital (INS)',
-        periodo: 'abr. 2025 – hoy',
-        desde: '2025-04',
-        resumen:
-          'Liderazgo técnico, arquitectura y desarrollo de la plataforma cloud-native del marchamo, incluida la app Android con RFID.',
-        actual: true,
-      },
-      {
-        cargo: 'Ingeniero de software senior / líder técnico',
-        empresa: 'Novacomp',
-        periodo: 'nov. 2016 – abr. 2025',
+        periodo: 'nov. 2016 – hoy',
         desde: '2016-11',
-        resumen:
-          'Líder técnico de hecho en sistemas críticos para INS, BCR, JPS, TEC y SINIRUBE. Inicié Grupo-INS/ui-kit, el sistema de diseño React oficial del INS (más de 525 descargas).',
+        actual: true,
+        roles: [
+          {
+            cargo: 'Senior .NET / Azure Engineer · Seguridad cloud y DevSecOps',
+            periodo: 'oct. 2026 – hoy',
+            desde: '2026-10',
+            resumen:
+              'Plataforma digital de cotización y emisión para una aseguradora: del desarrollo de funcionalidades a la infraestructura y seguridad del AKS.',
+            actual: true,
+          },
+          {
+            cargo: 'Tech Lead, arquitecto de software y desarrollador senior · Marchamo Digital (INS)',
+            periodo: 'abr. 2025 – hoy',
+            desde: '2025-04',
+            resumen:
+              'Liderazgo técnico, arquitectura y desarrollo de la plataforma cloud-native del marchamo, incluida la app Android con RFID.',
+            actual: true,
+          },
+          {
+            cargo: 'Ingeniero de software senior / líder técnico',
+            periodo: 'nov. 2016 – abr. 2025',
+            desde: '2016-11',
+            resumen:
+              'Líder técnico de hecho en sistemas críticos para INS, BCR, JPS, TEC y SINIRUBE. Inicié Grupo-INS/ui-kit, el sistema de diseño React oficial del INS (más de 525 descargas).',
+          },
+        ],
       },
       {
-        cargo: 'Analista de sistemas',
         empresa: 'Lidersoft',
         periodo: 'jun. 2015 – nov. 2016',
         desde: '2015-06',
-        resumen: 'Desarrollador líder de un ERP a la medida para el Benemérito Cuerpo de Bomberos de Costa Rica (ASP.NET MVC, WCF, SQL Server).',
+        roles: [
+          {
+            cargo: 'Analista de sistemas',
+            periodo: 'jun. 2015 – nov. 2016',
+            desde: '2015-06',
+            resumen: 'Desarrollador líder de un ERP a la medida para el Benemérito Cuerpo de Bomberos de Costa Rica (ASP.NET MVC, WCF, SQL Server).',
+          },
+        ],
       },
       {
-        cargo: 'Desarrollador de software',
         empresa: 'Grupo Diverscan',
         periodo: 'ago. 2012 – may. 2015',
         desde: '2012-08',
-        resumen:
-          'Soluciones RFID y de inventario móvil para Heinz, Dos Pinos, Chiquita, TSE y otros, en terminales Zebra y Motorola. Aquí aprendí que el buen software empieza por entender el negocio.',
+        roles: [
+          {
+            cargo: 'Desarrollador de software',
+            periodo: 'ago. 2012 – may. 2015',
+            desde: '2012-08',
+            resumen:
+              'Soluciones RFID y de inventario móvil para Heinz, Dos Pinos, Chiquita, TSE y otros, en terminales Zebra y Motorola. Aquí aprendí que el buen software empieza por entender el negocio.',
+          },
+        ],
       },
       {
-        cargo: 'Desarrollador de software',
         empresa: 'Indico',
         periodo: 'may. 2011 – jun. 2012',
         desde: '2011-05',
-        resumen: 'Sistemas de negocio en Delphi integrados con QuickBooks para pymes de varias industrias.',
+        roles: [
+          {
+            cargo: 'Desarrollador de software',
+            periodo: 'may. 2011 – jun. 2012',
+            desde: '2011-05',
+            resumen: 'Sistemas de negocio en Delphi integrados con QuickBooks para pymes de varias industrias.',
+          },
+        ],
       },
     ],
   },
@@ -593,52 +624,75 @@ const en: Contenido = {
     intro: 'From warehouse floors with RFID scanners to leading national platforms on Azure.',
     items: [
       {
-        cargo: 'Senior .NET / Azure Engineer · Cloud Security & DevSecOps',
         empresa: 'Novacomp',
-        periodo: 'Oct 2026 – present',
-        desde: '2026-10',
-        resumen:
-          "An insurer's digital quoting and issuance platform: grew from feature development into AKS infrastructure and security.",
-        actual: true,
-      },
-      {
-        cargo: 'Tech Lead, Software Architect & Senior Developer',
-        empresa: 'Novacomp · Marchamo Digital (INS)',
-        periodo: 'Apr 2025 – present',
-        desde: '2025-04',
-        resumen:
-          'Technical leadership, architecture and development of the cloud-native vehicle permit platform, including the RFID Android app.',
-        actual: true,
-      },
-      {
-        cargo: 'Senior Software Engineer / Technical Lead',
-        empresa: 'Novacomp',
-        periodo: 'Nov 2016 – Apr 2025',
+        periodo: 'Nov 2016 – present',
         desde: '2016-11',
-        resumen:
-          "De facto technical lead on mission-critical systems for INS, BCR, JPS, TEC and SINIRUBE. Started Grupo-INS/ui-kit, INS's official React design system (525+ downloads).",
+        actual: true,
+        roles: [
+          {
+            cargo: 'Senior .NET / Azure Engineer · Cloud Security & DevSecOps',
+            periodo: 'Oct 2026 – present',
+            desde: '2026-10',
+            resumen:
+              "An insurer's digital quoting and issuance platform: grew from feature development into AKS infrastructure and security.",
+            actual: true,
+          },
+          {
+            cargo: 'Tech Lead, Software Architect & Senior Developer · Marchamo Digital (INS)',
+            periodo: 'Apr 2025 – present',
+            desde: '2025-04',
+            resumen:
+              'Technical leadership, architecture and development of the cloud-native vehicle permit platform, including the RFID Android app.',
+            actual: true,
+          },
+          {
+            cargo: 'Senior Software Engineer / Technical Lead',
+            periodo: 'Nov 2016 – Apr 2025',
+            desde: '2016-11',
+            resumen:
+              "De facto technical lead on mission-critical systems for INS, BCR, JPS, TEC and SINIRUBE. Started Grupo-INS/ui-kit, INS's official React design system (525+ downloads).",
+          },
+        ],
       },
       {
-        cargo: 'Systems Analyst',
         empresa: 'Lidersoft',
         periodo: 'Jun 2015 – Nov 2016',
         desde: '2015-06',
-        resumen: "Lead developer of a custom ERP for Costa Rica's national fire department (ASP.NET MVC, WCF, SQL Server).",
+        roles: [
+          {
+            cargo: 'Systems Analyst',
+            periodo: 'Jun 2015 – Nov 2016',
+            desde: '2015-06',
+            resumen: "Lead developer of a custom ERP for Costa Rica's national fire department (ASP.NET MVC, WCF, SQL Server).",
+          },
+        ],
       },
       {
-        cargo: 'Software Developer',
         empresa: 'Grupo Diverscan',
         periodo: 'Aug 2012 – May 2015',
         desde: '2012-08',
-        resumen:
-          'RFID and mobile inventory solutions for Heinz, Dos Pinos, Chiquita, TSE and others, on Zebra and Motorola handhelds. Where I learned that great software starts with understanding the business.',
+        roles: [
+          {
+            cargo: 'Software Developer',
+            periodo: 'Aug 2012 – May 2015',
+            desde: '2012-08',
+            resumen:
+              'RFID and mobile inventory solutions for Heinz, Dos Pinos, Chiquita, TSE and others, on Zebra and Motorola handhelds. Where I learned that great software starts with understanding the business.',
+          },
+        ],
       },
       {
-        cargo: 'Software Developer',
         empresa: 'Indico',
         periodo: 'May 2011 – Jun 2012',
         desde: '2011-05',
-        resumen: 'Delphi business systems integrated with QuickBooks for SMBs across several industries.',
+        roles: [
+          {
+            cargo: 'Software Developer',
+            periodo: 'May 2011 – Jun 2012',
+            desde: '2011-05',
+            resumen: 'Delphi business systems integrated with QuickBooks for SMBs across several industries.',
+          },
+        ],
       },
     ],
   },

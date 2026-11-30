@@ -289,21 +289,51 @@ function Experiencia({ t }: { t: Contenido }) {
       <Grid columns={{ base: 1, lg: 3 }} gap="xl">
         <div className="@ui-lg:col-span-2">
           <Timeline>
-            {t.experiencia.items.map((p) => (
-              <TimelineItem
-                key={`${p.empresa}-${p.desde}`}
-                tone={p.actual ? 'primary' : 'neutral'}
-                title={
-                  <>
-                    <strong className="font-ui-semibold">{p.cargo}</strong> · {p.empresa}
-                  </>
-                }
-                time={p.periodo}
-                dateTime={p.desde}
-              >
-                {p.resumen}
-              </TimelineItem>
-            ))}
+            {t.experiencia.items.map((p) => {
+              const [unico] = p.roles;
+              // Un solo rol: «cargo · empresa». Varios en la misma empresa: la empresa
+              // con su periodo total y los roles anidados, para que se lea como un solo empleo.
+              if (p.roles.length === 1 && unico) {
+                return (
+                  <TimelineItem
+                    key={`${p.empresa}-${p.desde}`}
+                    tone={unico.actual ? 'primary' : 'neutral'}
+                    title={
+                      <>
+                        <strong className="font-ui-semibold">{unico.cargo}</strong> · {p.empresa}
+                      </>
+                    }
+                    time={unico.periodo}
+                    dateTime={unico.desde}
+                  >
+                    {unico.resumen}
+                  </TimelineItem>
+                );
+              }
+              return (
+                <TimelineItem
+                  key={`${p.empresa}-${p.desde}`}
+                  tone={p.actual ? 'primary' : 'neutral'}
+                  title={<strong className="font-ui-semibold">{p.empresa}</strong>}
+                  time={p.periodo}
+                  dateTime={p.desde}
+                >
+                  <Timeline className="mt-ui-xs">
+                    {p.roles.map((r) => (
+                      <TimelineItem
+                        key={r.desde}
+                        tone={r.actual ? 'primary' : 'neutral'}
+                        title={<strong className="font-ui-semibold">{r.cargo}</strong>}
+                        time={r.periodo}
+                        dateTime={r.desde}
+                      >
+                        {r.resumen}
+                      </TimelineItem>
+                    ))}
+                  </Timeline>
+                </TimelineItem>
+              );
+            })}
           </Timeline>
         </div>
         <Stack gap="lg">
