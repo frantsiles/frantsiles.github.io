@@ -337,6 +337,11 @@ function Experiencia({ t }: { t: Contenido }) {
               {t.formacion.idiomasTitulo}
             </Heading>
             <Text variant="body-sm">{t.formacion.idiomas}</Text>
+            <Text variant="body-sm">
+              <Link href={enlaces.efset} external newTabLabel={t.ui.nuevaPestana}>
+                {t.formacion.idiomasCertificado}
+              </Link>
+            </Text>
           </Stack>
         </Stack>
       </Grid>

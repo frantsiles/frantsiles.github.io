@@ -14,6 +14,7 @@ export const enlaces = {
   kitRepo: 'https://github.com/frantsiles/react-ui-kit',
   kitNpm: 'https://www.npmjs.com/package/@frantsiles/components',
   demo: 'https://frantsiles.github.io/react-ui-kit-demo/',
+  efset: 'https://www.efset.org/cert/8RHUDu',
   demoRepo: 'https://github.com/frantsiles/react-ui-kit-demo',
   agente: 'https://github.com/frantsiles/open-agent-ia',
   repoPortafolio: 'https://github.com/frantsiles/frantsiles.github.io',
@@ -114,6 +115,7 @@ export interface Contenido {
     certificaciones: string[];
     idiomasTitulo: string;
     idiomas: string;
+    idiomasCertificado: string;
   };
   contacto: { titulo: string; texto: string; correo: string; linkedin: string; github: string };
   pie: { sitio: string; hecho: string; kit: string; codigo: string; legal: string };
@@ -413,7 +415,8 @@ const es: Contenido = {
       'Building a PWA with ASP.NET Core 6 Blazor',
     ],
     idiomasTitulo: 'Idiomas',
-    idiomas: 'Español nativo · Inglés profesional completo',
+    idiomas: 'Español nativo · Inglés B2 (EF SET)',
+    idiomasCertificado: 'Ver certificado de inglés',
   },
   contacto: {
     titulo: '¿Modernizas una plataforma .NET crítica o llevas IA a flujos de ingeniería reales?',
@@ -723,7 +726,8 @@ const en: Contenido = {
       'Building a PWA with ASP.NET Core 6 Blazor',
     ],
     idiomasTitulo: 'Languages',
-    idiomas: 'Native Spanish · Full professional English',
+    idiomas: 'Native Spanish · English B2 (EF SET)',
+    idiomasCertificado: 'View English certificate',
   },
   contacto: {
     titulo: 'Modernizing a critical .NET platform or bringing AI into real engineering workflows?',
