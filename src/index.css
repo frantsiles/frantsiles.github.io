@@ -17,3 +17,69 @@ html {
     scroll-behavior: smooth;
   }
 }
+
+/*
+ * Jerarquía tipográfica: la monoespaciada de la marca queda para el h1, los h2,
+ * las cifras y los números de sección. Los títulos de tarjeta y subtítulos van
+ * en la sans, que se lee mejor en bloques cortos.
+ */
+h3,
+h4 {
+  font-family: var(--ui-font-sans);
+}
+
+/*
+ * Fondo del inicio: cuadrícula de puntos y un brillo del color de la marca,
+ * concentrados arriba a la derecha (junto a la foto) para no quedar detrás del texto.
+ */
+.fondo-inicio {
+  position: relative;
+  isolation: isolate;
+}
+.fondo-inicio::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 55% at 85% 20%, color-mix(in oklab, var(--color-ui-primary) 16%, transparent), transparent 70%),
+    radial-gradient(circle, var(--color-ui-border) 1px, transparent 1.5px) 0 0 / 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 80% at 90% 10%, black 20%, transparent 75%);
+}
+
+/*
+ * Movimiento discreto, solo si la persona no pidió reducirlo.
+ * - .aparece: el bloque sube y aparece al entrar en pantalla, ligado al scroll (sin JavaScript).
+ *   Sin soporte para animation-timeline, el contenido se ve igual, solo sin animación.
+ * - .tarjeta-viva: las tarjetas con enlace se elevan un poco al pasar el mouse.
+ */
+.tarjeta-viva {
+  transition:
+    border-color var(--ui-duration-fast) var(--ui-ease-standard),
+    translate var(--ui-duration-fast) var(--ui-ease-standard);
+}
+.tarjeta-viva:hover {
+  border-color: var(--color-ui-primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tarjeta-viva:hover {
+    translate: 0 -2px;
+  }
+
+  @supports (animation-timeline: view()) {
+    .aparece {
+      animation: aparecer linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}

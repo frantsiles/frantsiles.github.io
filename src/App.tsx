@@ -17,7 +17,6 @@ import {
   Link,
   NavBarLink,
   Stack,
-  Stat,
   Tag,
   Text,
   Timeline,
@@ -26,7 +25,15 @@ import {
   ToggleButtonGroupItem,
 } from '@frantsiles/components';
 import { focusRing } from '@frantsiles/core';
-import { IconArrowDown, IconExternalLink, IconMail, IconMoon, IconSun } from '@frantsiles/icons';
+import {
+  createIcon,
+  IconArrowDown,
+  IconExternalLink,
+  IconMail,
+  IconMoon,
+  IconSun,
+  type IconComponent,
+} from '@frantsiles/icons';
 import { useEffect, useState, type ReactNode } from 'react';
 import { contenido, enlaces, type Contenido, type Idioma } from './contenido';
 import { usePreferencias } from './preferencias';
@@ -82,8 +89,7 @@ export function App() {
 function Marca() {
   return (
     <a href="#inicio" className={`${focusRing} rounded-ui-sm font-ui-semibold text-ui-fg no-underline`}>
-      Francisco{' '}
-      {/* En teléfonos el apellido baja a otra línea: a 320 px el encabezado no cabe en una (WCAG 1.4.10) */}
+      Francisco {/* En teléfonos el apellido baja a otra línea: a 320 px el encabezado no cabe en una (WCAG 1.4.10) */}
       <span className="block text-ui-primary ui-sm:inline">Torres Siles</span>
     </a>
   );
@@ -122,6 +128,30 @@ function Controles({ t }: { t: Contenido }) {
   );
 }
 
+/**
+ * Número de sección (01, 02…) según el orden del menú. Los `id` son los mismos
+ * en los dos idiomas, así que basta con uno.
+ */
+function numeroDe(id: string): string | null {
+  const i = contenido.es.nav.findIndex((item) => item.id === id);
+  return i < 0 ? null : String(i + 1).padStart(2, '0');
+}
+
+/** Número decorativo sobre el título: ordena la lectura sin repetir el texto. */
+function NumeroSeccion({ id, centrado = false }: { id: string; centrado?: boolean }) {
+  const numero = numeroDe(id);
+  if (!numero) return null;
+  return (
+    <span
+      aria-hidden="true"
+      className={`flex items-center gap-ui-sm font-ui-heading text-ui-label font-ui-semibold text-ui-primary ${centrado ? 'justify-center' : ''}`}
+    >
+      {numero}
+      <span className="h-px w-8 bg-ui-primary" />
+    </span>
+  );
+}
+
 /** Sección de la página con su título de nivel 2, enlazable desde el menú. */
 function Seccion({
   id,
@@ -137,14 +167,11 @@ function Seccion({
   children: ReactNode;
 }) {
   return (
-    <section
-      id={id}
-      aria-labelledby={`${id}-titulo`}
-      className={muted ? 'bg-ui-surface-muted py-ui-2xl' : 'py-ui-2xl'}
-    >
+    <section id={id} aria-labelledby={`${id}-titulo`} className={muted ? 'bg-ui-surface-muted py-ui-2xl' : 'py-ui-2xl'}>
       <Container width="xl">
-        <Stack gap="xl">
+        <Stack gap="xl" className="aparece">
           <Stack gap="sm">
+            <NumeroSeccion id={id} />
             <Heading level={2} size="xl" id={`${id}-titulo`}>
               {titulo}
             </Heading>
@@ -163,97 +190,195 @@ function Seccion({
 
 function Hero({ t }: { t: Contenido }) {
   return (
-    <section id="inicio" aria-labelledby="inicio-titulo" className="py-ui-2xl">
+    <section id="inicio" aria-labelledby="inicio-titulo" className="fondo-inicio py-ui-2xl">
       <Container width="xl">
         <Stack gap="xl">
           <div className="flex flex-col gap-ui-lg ui-md:flex-row ui-md:items-center ui-md:justify-between">
-          <Stack gap="lg" align="start">
-            <Badge tone="neutral">{t.hero.disponible}</Badge>
-            <Stack gap="sm">
-              <Heading level={1} size="display" id="inicio-titulo">
-                {t.hero.nombre}
-              </Heading>
-              <Text variant="body-lg" weight="semibold" tone="primary">
-                {t.hero.rol}
+            <Stack gap="lg" align="start">
+              <Badge tone="neutral">{t.hero.disponible}</Badge>
+              <Stack gap="sm">
+                <Heading level={1} size="display" id="inicio-titulo">
+                  {t.hero.nombre}
+                </Heading>
+                <Text variant="body-lg" weight="semibold" tone="primary">
+                  {t.hero.rol}
+                </Text>
+                <Text tone="muted" variant="caption">
+                  {t.hero.ubicacion}
+                </Text>
+              </Stack>
+              <Text variant="body-lg" className="max-w-(--ui-measure)">
+                {t.hero.resumen}
               </Text>
-              <Text tone="muted" variant="caption">
-                {t.hero.ubicacion}
-              </Text>
+              <Inline gap="sm" wrap>
+                <a href="#contacto" className={botonEnlace('solid')}>
+                  <IconMail aria-hidden="true" />
+                  {t.hero.contactar}
+                </a>
+                <a href="#casos" className={botonEnlace('outline')}>
+                  {t.hero.verCasos}
+                  <IconArrowDown aria-hidden="true" />
+                </a>
+                <EnlaceCv t={t} />
+              </Inline>
             </Stack>
-            <Text variant="body-lg" className="max-w-(--ui-measure)">
-              {t.hero.resumen}
-            </Text>
-            <Inline gap="sm" wrap>
-              <a href="#contacto" className={botonEnlace('solid')}>
-                <IconMail aria-hidden="true" />
-                {t.hero.contactar}
-              </a>
-              <a href="#casos" className={botonEnlace('outline')}>
-                {t.hero.verCasos}
-                <IconArrowDown aria-hidden="true" />
-              </a>
-              <EnlaceCv t={t} />
-            </Inline>
-          </Stack>
-          <img
-            src="/foto.webp"
-            alt="" /* Decorativa: el h1 de al lado ya dice el nombre */
-            width={480}
-            height={480}
-            fetchPriority="high"
-            className="order-first size-28 shrink-0 rounded-full border border-ui-border-subtle object-cover shadow-ui-raised ui-md:order-none ui-md:size-56"
-          />
+            <img
+              src="/foto.webp"
+              alt="" /* Decorativa: el h1 de al lado ya dice el nombre */
+              width={480}
+              height={480}
+              fetchPriority="high"
+              className="order-first size-28 shrink-0 rounded-full border border-ui-border-subtle object-cover shadow-ui-raised ui-md:order-none ui-md:size-56"
+            />
           </div>
-          <Grid columns={{ base: 1, sm: 2, lg: 4 }} gap="md">
-            {t.metricas.map((m) => {
-              const caso = t.casos.items.find((c) => c.id === m.caso);
-              return (
-                <Stat
-                  key={m.etiqueta}
-                  label={m.etiqueta}
-                  value={m.valor}
-                  description={
-                    <>
-                      {m.detalle}
-                      {caso && (
-                        <>
-                          {' · '}
-                          <Link href={`#${caso.id}`}>
-                            {t.ui.verCaso}
-                            <span className="sr-only">: {caso.titulo}</span>
-                          </Link>
-                        </>
-                      )}
-                    </>
-                  }
-                />
-              );
-            })}
-          </Grid>
+          <Cifras t={t} />
         </Stack>
       </Container>
     </section>
   );
 }
 
+/**
+ * Cifras del inicio como franja: número grande, sin tarjeta, con una línea
+ * arriba. Lista de descripciones: término (qué se mide) y su valor.
+ */
+function Cifras({ t }: { t: Contenido }) {
+  return (
+    <dl className="m-0 grid grid-cols-1 gap-ui-lg ui-sm:grid-cols-2 ui-lg:grid-cols-4">
+      {t.metricas.map((m) => {
+        const caso = t.casos.items.find((c) => c.id === m.caso);
+        return (
+          <div key={m.etiqueta} className="flex flex-col gap-ui-xs border-t border-ui-border pt-ui-md">
+            <dt className="text-ui-caption font-ui-medium text-ui-fg-muted uppercase">{m.etiqueta}</dt>
+            <dd className="m-0 font-ui-heading text-ui-heading-xl text-ui-fg">{m.valor}</dd>
+            <dd className="m-0 text-ui-body-sm text-ui-fg-muted">
+              {m.detalle}
+              {caso && (
+                <>
+                  {' · '}
+                  <Link href={`#${caso.id}`}>
+                    {t.ui.verCaso}
+                    <span className="sr-only">: {caso.titulo}</span>
+                  </Link>
+                </>
+              )}
+            </dd>
+          </div>
+        );
+      })}
+    </dl>
+  );
+}
+
+/** Íconos de Lucide que el kit aún no trae, creados con su misma fábrica. */
+const IconServerCog = createIcon('IconServerCog', [
+  ['path', { d: 'm10.852 14.772-.383.923' }],
+  ['path', { d: 'M13.148 14.772a3 3 0 1 0-2.296-5.544l-.383-.923' }],
+  ['path', { d: 'm13.148 9.228.383-.923' }],
+  ['path', { d: 'm13.53 15.696-.382-.924a3 3 0 1 1-2.296-5.544' }],
+  ['path', { d: 'm14.772 10.852.923-.383' }],
+  ['path', { d: 'm14.772 13.148.923.383' }],
+  [
+    'path',
+    {
+      d: 'M4.5 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-.5',
+    },
+  ],
+  [
+    'path',
+    {
+      d: 'M4.5 14H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-.5',
+    },
+  ],
+  ['path', { d: 'M6 18h.01' }],
+  ['path', { d: 'M6 6h.01' }],
+  ['path', { d: 'm9.228 10.852-.923-.383' }],
+  ['path', { d: 'm9.228 13.148-.923.383' }],
+]);
+const IconShieldCheck = createIcon('IconShieldCheck', [
+  [
+    'path',
+    {
+      d: 'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z',
+    },
+  ],
+  ['path', { d: 'm9 12 2 2 4-4' }],
+]);
+const IconSparkles = createIcon('IconSparkles', [
+  [
+    'path',
+    {
+      d: 'M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z',
+    },
+  ],
+  ['path', { d: 'M20 2v4' }],
+  ['path', { d: 'M22 4h-4' }],
+  ['circle', { cx: '4', cy: '20', r: '2' }],
+]);
+const IconNetwork = createIcon('IconNetwork', [
+  ['rect', { x: '16', y: '16', width: '6', height: '6', rx: '1' }],
+  ['rect', { x: '2', y: '16', width: '6', height: '6', rx: '1' }],
+  ['rect', { x: '9', y: '2', width: '6', height: '6', rx: '1' }],
+  ['path', { d: 'M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3' }],
+  ['path', { d: 'M12 12V8' }],
+]);
+const IconScanLine = createIcon('IconScanLine', [
+  ['path', { d: 'M3 7V5a2 2 0 0 1 2-2h2' }],
+  ['path', { d: 'M17 3h2a2 2 0 0 1 2 2v2' }],
+  ['path', { d: 'M21 17v2a2 2 0 0 1-2 2h-2' }],
+  ['path', { d: 'M7 21H5a2 2 0 0 1-2-2v-2' }],
+  ['path', { d: 'M7 12h10' }],
+]);
+
+/** Ícono de cada oferta, por la sección a la que lleva. */
+const iconoOferta: Record<string, IconComponent> = {
+  'rt-virtual': IconServerCog,
+  'seguridad-aks': IconShieldCheck,
+  ia: IconSparkles,
+  marchamo: IconNetwork,
+  experiencia: IconScanLine,
+};
+
 function Ofrezco({ t }: { t: Contenido }) {
   return (
     <Seccion id="ofrezco" titulo={t.ofrezco.titulo} intro={t.ofrezco.intro} muted>
       <Grid columns={{ base: 1, sm: 2, lg: 3 }} gap="lg">
-        {t.ofrezco.items.map((o) => (
-          <Card key={o.titulo} variant="raised" className="h-full">
-            <CardHeader title={o.titulo} />
-            <CardBody>
-              <Text variant="body-sm">{o.texto}</Text>
-            </CardBody>
-            <CardFooter>
-              <Link href={`#${o.destino}`}>
-                {o.destinoTexto}
-                <span className="sr-only">: {o.titulo}</span>
-              </Link>
-            </CardFooter>
-          </Card>
-        ))}
+        {t.ofrezco.items.map((o, i) => {
+          const Icono = iconoOferta[o.destino];
+          // La primera oferta ocupa dos columnas: es la principal (cuadrícula tipo bento)
+          const principal = i === 0;
+          return (
+            <Card
+              key={o.titulo}
+              variant="raised"
+              className={`tarjeta-viva h-full ${principal ? '@ui-sm:col-span-2' : ''}`}
+            >
+              <CardHeader
+                title={
+                  <span className="flex flex-col gap-ui-sm">
+                    {Icono && (
+                      <span className="flex size-10 items-center justify-center rounded-ui-md bg-ui-primary-soft text-ui-primary [&_svg]:size-5">
+                        <Icono aria-hidden="true" />
+                      </span>
+                    )}
+                    {o.titulo}
+                  </span>
+                }
+              />
+              <CardBody>
+                <Text variant={principal ? 'body' : 'body-sm'} className="max-w-(--ui-measure)">
+                  {o.texto}
+                </Text>
+              </CardBody>
+              <CardFooter>
+                <Link href={`#${o.destino}`}>
+                  {o.destinoTexto}
+                  <span className="sr-only">: {o.titulo}</span>
+                </Link>
+              </CardFooter>
+            </Card>
+          );
+        })}
       </Grid>
     </Seccion>
   );
@@ -268,6 +393,10 @@ function Casos({ t }: { t: Contenido }) {
             <CardHeader title={caso.titulo} description={caso.cliente} />
             <CardBody>
               <Stack gap="md">
+                <p className="m-0 flex flex-col gap-ui-xs border-s-2 border-ui-primary ps-ui-md">
+                  <span className="font-ui-heading text-ui-heading-lg text-ui-primary">{caso.cifra.valor}</span>
+                  <span className="text-ui-body-sm text-ui-fg-muted">{caso.cifra.texto}</span>
+                </p>
                 <Text>{caso.contexto}</Text>
                 <Stack gap="xs">
                   <Heading level={4} size="sm">
@@ -302,7 +431,7 @@ function Proyectos({ t }: { t: Contenido }) {
     <Seccion id="proyectos" titulo={t.propios.titulo} intro={t.propios.intro} muted>
       <Grid columns={{ base: 1, md: 2, lg: 3 }} gap="lg">
         {t.propios.items.map((p) => (
-          <Card key={p.titulo} as="article" className="h-full">
+          <Card key={p.titulo} as="article" className="tarjeta-viva h-full">
             <CardHeader title={p.titulo} />
             <CardBody>
               <Stack gap="md">
@@ -432,7 +561,7 @@ function Noticias({ t }: { t: Contenido }) {
     <Seccion id="noticias" titulo={t.noticias.titulo} intro={t.noticias.intro} muted>
       <Grid columns={{ base: 1, md: 2, lg: 3 }} gap="lg">
         {t.noticias.items.map((n) => (
-          <Card key={n.href} as="article" className="h-full">
+          <Card key={n.href} as="article" className="tarjeta-viva h-full">
             <CardHeader
               title={n.titular}
               description={
@@ -508,7 +637,8 @@ function Contacto({ t }: { t: Contenido }) {
   return (
     <section id="contacto" aria-labelledby="contacto-titulo" className="bg-ui-surface-muted py-ui-2xl">
       <Container width="md">
-        <Stack gap="lg" align="center" className="text-center">
+        <Stack gap="lg" align="center" className="aparece text-center">
+          <NumeroSeccion id="contacto" centrado />
           <Heading level={2} size="lg" id="contacto-titulo">
             {t.contacto.titulo}
           </Heading>

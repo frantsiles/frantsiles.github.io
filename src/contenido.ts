@@ -36,6 +36,8 @@ export interface Caso {
   contexto: string;
   hice: string[];
   resultado: string;
+  /** Cifra que resume el resultado: se muestra arriba de la tarjeta. */
+  cifra: { valor: string; texto: string };
   tecnologias: string[];
 }
 
@@ -238,6 +240,7 @@ const es: Contenido = {
         ],
         resultado:
           'La carga bajó a ~30 segundos y los incidentes de soporte cayeron ~90 %. Ese resultado arrancó el programa de modernización WCF/WebForms → .NET Core + React + Azure de todo el INS.',
+        cifra: { valor: '15 min → 30 s', texto: 'por carga mensual de planillas' },
         tecnologias: ['.NET Core', 'React', 'Azure App Services', 'DDD', 'GitHub Actions', 'Application Insights'],
       },
       {
@@ -257,6 +260,7 @@ const es: Contenido = {
         ],
         resultado:
           'Mi base de microservicio de referencia es hoy el estándar para los servicios nuevos del programa, y asesoré a otros equipos del INS en Azure y CI/CD.',
+        cifra: { valor: '50+', texto: 'diseños técnicos, del modelo de datos al tag' },
         tecnologias: ['AKS', 'Dapr', 'Cosmos DB', 'API Management', 'Kotlin', 'Jetpack Compose', 'Zebra RFID'],
       },
       {
@@ -274,6 +278,7 @@ const es: Contenido = {
         ],
         resultado:
           'Ningún intento de acceso desde internet logró entrar: ni en pruebas de caja negra, ni en pruebas de estrés, ni con modelos de IA buscando huecos.',
+        cifra: { valor: '0', texto: 'intrusiones desde internet' },
         tecnologias: ['AKS', 'Azure Front Door', 'WAF', 'NGINX', 'NetworkPolicies', 'API Management', 'DevSecOps'],
       },
       {
@@ -290,6 +295,7 @@ const es: Contenido = {
         ],
         resultado:
           'Cada persona pasó de 3 a 5–6 tareas en el mismo tiempo presupuestado, y las historias crecieron de cambios puntuales a funcionalidades completas. Los errores de descuido, como una validación olvidada, prácticamente desaparecieron: los que quedan vienen de APIs externas, permisos o requisitos que cambian.',
+        cifra: { valor: '3 → 5–6', texto: 'tareas por persona en el mismo tiempo' },
         tecnologias: ['GitHub Copilot', 'MCP', 'Semantic Kernel', 'Azure Pipelines'],
       },
     ],
@@ -618,6 +624,7 @@ const en: Contenido = {
         ],
         resultado:
           "Uploads dropped to ~30 seconds and support incidents fell ~90%. That result kicked off INS's organization-wide WCF/WebForms → .NET Core + React + Azure modernization program.",
+        cifra: { valor: '15 min → 30 s', texto: 'per monthly payroll upload' },
         tecnologias: ['.NET Core', 'React', 'Azure App Services', 'DDD', 'GitHub Actions', 'Application Insights'],
       },
       {
@@ -637,6 +644,7 @@ const en: Contenido = {
         ],
         resultado:
           'My reference microservice base is now the standard for new services in the program, and I advised other INS teams on Azure and CI/CD.',
+        cifra: { valor: '50+', texto: 'technical designs, from data model to tag' },
         tecnologias: ['AKS', 'Dapr', 'Cosmos DB', 'API Management', 'Kotlin', 'Jetpack Compose', 'Zebra RFID'],
       },
       {
@@ -654,6 +662,7 @@ const en: Contenido = {
         ],
         resultado:
           'No access attempt from the internet got in: not in black-box testing, not under stress testing, not even with AI models probing for gaps.',
+        cifra: { valor: '0', texto: 'break-ins from the internet' },
         tecnologias: ['AKS', 'Azure Front Door', 'WAF', 'NGINX', 'NetworkPolicies', 'API Management', 'DevSecOps'],
       },
       {
@@ -670,6 +679,7 @@ const en: Contenido = {
         ],
         resultado:
           'Each person went from 3 to 5–6 tasks in the same budgeted time, and stories grew from small changes into complete features. Careless mistakes, like a forgotten validation, all but disappeared: what remains comes from external APIs, permissions or changing requirements.',
+        cifra: { valor: '3 → 5–6', texto: 'tasks per person in the same time' },
         tecnologias: ['GitHub Copilot', 'MCP', 'Semantic Kernel', 'Azure Pipelines'],
       },
     ],
