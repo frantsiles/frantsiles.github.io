@@ -50,9 +50,11 @@ export function App() {
 
   return (
     <AppShell
+      mainId="contenido"
       header={
         <Header
           sticky
+          collapseBelow="lg"
           brand={<Marca />}
           navigationLabel={t.ui.navegacion}
           navigation={t.nav.map((item) => (
@@ -101,10 +103,10 @@ function Controles({ t }: { t: Contenido }) {
           if (nuevo === 'es' || nuevo === 'en') setIdioma(nuevo satisfies Idioma);
         }}
       >
-        <ToggleButtonGroupItem value="es" aria-label="Español">
+        <ToggleButtonGroupItem value="es" aria-label="Español" lang="es">
           ES
         </ToggleButtonGroupItem>
-        <ToggleButtonGroupItem value="en" aria-label="English">
+        <ToggleButtonGroupItem value="en" aria-label="English" lang="en">
           EN
         </ToggleButtonGroupItem>
       </ToggleButtonGroup>

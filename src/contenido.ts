@@ -160,12 +160,14 @@ const es: Contenido = {
     miParte: 'Mi parte',
     verCaso: 'Ver el caso',
   },
-  // Cinco secciones: con más, el menú no cabe entre 768 y 1000 px
+  // El menú completo se ve desde 1024 px (Header con collapseBelow="lg"); debajo, botón "Menú"
   nav: [
     { id: 'ofrezco', texto: 'Qué ofrezco' },
     { id: 'casos', texto: 'Casos' },
+    { id: 'proyectos', texto: 'Proyectos' },
     { id: 'experiencia', texto: 'Experiencia' },
     { id: 'noticias', texto: 'Noticias' },
+    { id: 'como-trabajo', texto: 'Cómo trabajo' },
     { id: 'contacto', texto: 'Contacto' },
   ],
   hero: {
@@ -538,12 +540,14 @@ const en: Contenido = {
     miParte: 'My part',
     verCaso: 'See the case',
   },
-  // Cinco secciones: con más, el menú no cabe entre 768 y 1000 px
+  // El menú completo se ve desde 1024 px (Header con collapseBelow="lg"); debajo, botón "Menú"
   nav: [
     { id: 'ofrezco', texto: 'Expertise' },
     { id: 'casos', texto: 'Cases' },
+    { id: 'proyectos', texto: 'Projects' },
     { id: 'experiencia', texto: 'Experience' },
     { id: 'noticias', texto: 'News' },
+    { id: 'como-trabajo', texto: 'How I work' },
     { id: 'contacto', texto: 'Contact' },
   ],
   hero: {
