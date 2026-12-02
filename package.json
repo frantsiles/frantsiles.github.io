@@ -13,9 +13,9 @@
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "5.3.0",
-    "@frantsiles/components": "0.1.0-beta.4",
-    "@frantsiles/core": "0.1.0-beta.4",
-    "@frantsiles/icons": "0.1.0-beta.4",
+    "@frantsiles/components": "0.1.0-beta.5",
+    "@frantsiles/core": "0.1.0-beta.5",
+    "@frantsiles/icons": "0.1.0-beta.5",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

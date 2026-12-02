@@ -17,6 +17,7 @@ import {
   Link,
   NavBarLink,
   Stack,
+  Stat,
   Tag,
   Text,
   Timeline,
@@ -26,11 +27,15 @@ import {
 } from '@frantsiles/components';
 import { focusRing } from '@frantsiles/core';
 import {
-  createIcon,
   IconArrowDown,
   IconExternalLink,
   IconMail,
   IconMoon,
+  IconNetwork,
+  IconScanLine,
+  IconServerCog,
+  IconShieldCheck,
+  IconSparkles,
   IconSun,
   type IconComponent,
 } from '@frantsiles/icons';
@@ -238,97 +243,38 @@ function Hero({ t }: { t: Contenido }) {
   );
 }
 
-/**
- * Cifras del inicio como franja: número grande, sin tarjeta, con una línea
- * arriba. Lista de descripciones: término (qué se mide) y su valor.
- */
+/** Cifras del inicio como franja: Stat `ruled`, número grande sin tarjeta. */
 function Cifras({ t }: { t: Contenido }) {
   return (
-    <dl className="m-0 grid grid-cols-1 gap-ui-lg ui-sm:grid-cols-2 ui-lg:grid-cols-4">
+    <Grid columns={{ base: 1, sm: 2, lg: 4 }} gap="lg">
       {t.metricas.map((m) => {
         const caso = t.casos.items.find((c) => c.id === m.caso);
         return (
-          <div key={m.etiqueta} className="flex flex-col gap-ui-xs border-t border-ui-border pt-ui-md">
-            <dt className="text-ui-caption font-ui-medium text-ui-fg-muted uppercase">{m.etiqueta}</dt>
-            <dd className="m-0 font-ui-heading text-ui-heading-xl text-ui-fg">{m.valor}</dd>
-            <dd className="m-0 text-ui-body-sm text-ui-fg-muted">
-              {m.detalle}
-              {caso && (
-                <>
-                  {' · '}
-                  <Link href={`#${caso.id}`}>
-                    {t.ui.verCaso}
-                    <span className="sr-only">: {caso.titulo}</span>
-                  </Link>
-                </>
-              )}
-            </dd>
-          </div>
+          <Stat
+            key={m.etiqueta}
+            variant="ruled"
+            label={m.etiqueta}
+            value={m.valor}
+            description={
+              <>
+                {m.detalle}
+                {caso && (
+                  <>
+                    {' · '}
+                    <Link href={`#${caso.id}`}>
+                      {t.ui.verCaso}
+                      <span className="sr-only">: {caso.titulo}</span>
+                    </Link>
+                  </>
+                )}
+              </>
+            }
+          />
         );
       })}
-    </dl>
+    </Grid>
   );
 }
-
-/** Íconos de Lucide que el kit aún no trae, creados con su misma fábrica. */
-const IconServerCog = createIcon('IconServerCog', [
-  ['path', { d: 'm10.852 14.772-.383.923' }],
-  ['path', { d: 'M13.148 14.772a3 3 0 1 0-2.296-5.544l-.383-.923' }],
-  ['path', { d: 'm13.148 9.228.383-.923' }],
-  ['path', { d: 'm13.53 15.696-.382-.924a3 3 0 1 1-2.296-5.544' }],
-  ['path', { d: 'm14.772 10.852.923-.383' }],
-  ['path', { d: 'm14.772 13.148.923.383' }],
-  [
-    'path',
-    {
-      d: 'M4.5 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-.5',
-    },
-  ],
-  [
-    'path',
-    {
-      d: 'M4.5 14H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-.5',
-    },
-  ],
-  ['path', { d: 'M6 18h.01' }],
-  ['path', { d: 'M6 6h.01' }],
-  ['path', { d: 'm9.228 10.852-.923-.383' }],
-  ['path', { d: 'm9.228 13.148-.923.383' }],
-]);
-const IconShieldCheck = createIcon('IconShieldCheck', [
-  [
-    'path',
-    {
-      d: 'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z',
-    },
-  ],
-  ['path', { d: 'm9 12 2 2 4-4' }],
-]);
-const IconSparkles = createIcon('IconSparkles', [
-  [
-    'path',
-    {
-      d: 'M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z',
-    },
-  ],
-  ['path', { d: 'M20 2v4' }],
-  ['path', { d: 'M22 4h-4' }],
-  ['circle', { cx: '4', cy: '20', r: '2' }],
-]);
-const IconNetwork = createIcon('IconNetwork', [
-  ['rect', { x: '16', y: '16', width: '6', height: '6', rx: '1' }],
-  ['rect', { x: '2', y: '16', width: '6', height: '6', rx: '1' }],
-  ['rect', { x: '9', y: '2', width: '6', height: '6', rx: '1' }],
-  ['path', { d: 'M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3' }],
-  ['path', { d: 'M12 12V8' }],
-]);
-const IconScanLine = createIcon('IconScanLine', [
-  ['path', { d: 'M3 7V5a2 2 0 0 1 2-2h2' }],
-  ['path', { d: 'M17 3h2a2 2 0 0 1 2 2v2' }],
-  ['path', { d: 'M21 17v2a2 2 0 0 1-2 2h-2' }],
-  ['path', { d: 'M7 21H5a2 2 0 0 1-2-2v-2' }],
-  ['path', { d: 'M7 12h10' }],
-]);
 
 /** Ícono de cada oferta, por la sección a la que lleva. */
 const iconoOferta: Record<string, IconComponent> = {
